@@ -8,7 +8,7 @@ Static site (no framework, no tracking, no third-party requests).
 
 After changing the menu or page copy: `node build.mjs`
 
-Preview: `python3 -m http.server 8000` then open http://localhost:8000
+Preview: `npx serve .` (serves clean URLs like /menu; a plain `python3 -m http.server` will not)
 Deploy: upload the repo root to any static host (Vercel, Netlify, GitHub Pages…).
 
 ## Adding food photos

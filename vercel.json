@@ -1,0 +1,7 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/contact-172601", "destination": "/contact", "permanent": true }
+  ]
+}

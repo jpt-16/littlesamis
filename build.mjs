@@ -21,21 +21,22 @@ const SITE = {
 const MAPS = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${SITE.street}, ${SITE.city}, ${SITE.state} ${SITE.zip}`);
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const abs = (p) => (/^(\/|https?:)/.test(p) ? p : '/' + p);
 const money = (n) => '$' + n.toFixed(2);
 const json = (o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`;
 
 /* ---------- shared layout ---------- */
 const NAV = [
-  ['index.html', 'Home', 'home'],
-  ['menu.html', 'Menu', 'menu'],
-  ['catering.html', 'Catering', 'catering'],
-  ['contact.html', 'Contact', 'contact'],
+  ['/', 'Home', 'home'],
+  ['/menu', 'Menu', 'menu'],
+  ['/catering', 'Catering', 'catering'],
+  ['/contact', 'Contact', 'contact'],
 ];
 
 const earlyPrefs = `<script>(function(){try{var d={size:'0',contrast:'normal',font:'standard',spacing:'normal',links:'normal',focus:'normal',motion:'normal'},s=JSON.parse(localStorage.getItem('ls-a11y')||'null'),h=document.documentElement;if(!s){s=d;if(window.matchMedia){if(matchMedia('(prefers-contrast: more)').matches)s=Object.assign({},d,{contrast:'high'});if(matchMedia('(prefers-reduced-motion: reduce)').matches)s=Object.assign({},s,{motion:'reduce'});}}s=Object.assign({},d,s);h.setAttribute('data-size',s.size);h.setAttribute('data-contrast',s.contrast==='high'?'high':'normal');h.setAttribute('data-font',s.font==='easy'?'easy':'standard');h.setAttribute('data-spacing',s.spacing==='roomy'?'roomy':'normal');h.setAttribute('data-links',s.links==='underline'?'underline':'normal');h.setAttribute('data-focus',s.focus==='strong'?'strong':'normal');h.setAttribute('data-motion',s.motion==='reduce'?'reduce':'normal');}catch(e){}})();</script>`;
 
 function layout({ file, key, title, description, body, schema = [], ogImage = '/assets/logo.jpg', noindex = false, breadcrumb = null }) {
-  const url = `${SITE.url}/${file === 'index.html' ? '' : file}`;
+  const url = `${SITE.url}/${file === 'index.html' ? '' : file.replace(/\.html$/, '')}`;
   const crumbs = breadcrumb
     ? json({
         '@context': 'https://schema.org', '@type': 'BreadcrumbList',
@@ -67,10 +68,10 @@ function layout({ file, key, title, description, body, schema = [], ogImage = '/
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${SITE.url}${ogImage}">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/oswald-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/oswald-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
 ${earlyPrefs}
 ${schema.map(json).join('\n')}
 ${crumbs}
@@ -79,7 +80,7 @@ ${crumbs}
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html" aria-label="Little Sami's, home"><img src="assets/logo.jpg" width="170" height="88" alt="Little Sami's"></a>
+    <a class="brand" href="/" aria-label="Little Sami's, home"><img src="/assets/logo.jpg" width="170" height="88" alt="Little Sami's"></a>
     <nav class="nav" aria-label="Main">
       ${NAV.map(([href, label, k]) => `<a href="${href}"${k === key ? ' aria-current="page"' : ''}>${label}</a>`).join('\n      ')}
     </nav>
@@ -112,11 +113,11 @@ ${body}
     <div>
       <h2>Site</h2>
       <ul>
-        <li><a href="menu.html">Menu</a></li>
-        <li><a href="catering.html">Catering</a></li>
-        <li><a href="contact.html">Contact</a></li>
-        <li><a href="privacy.html">Privacy policy</a></li>
-        <li><a href="accessibility.html">Accessibility</a></li>
+        <li><a href="/menu">Menu</a></li>
+        <li><a href="/catering">Catering</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/privacy">Privacy policy</a></li>
+        <li><a href="/accessibility">Accessibility</a></li>
         <li><button type="button" class="link-btn" data-open-a11y>Accessibility preferences</button></li>
       </ul>
     </div>
@@ -124,7 +125,7 @@ ${body}
   <div class="wrap footer-base">© ${new Date(SITE.updated).getFullYear()} ${SITE.name} · We take American Express, Mastercard and Visa · Free WiFi · Doing it the right way</div>
 </footer>
 <aside class="callbar" aria-label="Call to order"><a href="tel:${SITE.tel1}">Call to order<br>${SITE.phone1}</a></aside>
-<script src="js/site.js" defer></script>
+<script src="/js/site.js" defer></script>
 </body>
 </html>
 `;
@@ -153,7 +154,7 @@ const restaurantSchema = {
   paymentAccepted: 'American Express, Mastercard, Visa',
   amenityFeature: [{ '@type': 'LocationFeatureSpecification', name: 'Free WiFi', value: true }],
   areaServed: { '@type': 'City', name: 'Brockton, MA' },
-  hasMenu: SITE.url + '/menu.html',
+  hasMenu: SITE.url + '/menu',
   sameAs: [SITE.facebook],
 };
 
@@ -161,7 +162,7 @@ const menuSchema = {
   '@context': 'https://schema.org',
   '@type': 'Menu',
   name: "Little Sami's Menu",
-  url: SITE.url + '/menu.html',
+  url: SITE.url + '/menu',
   inLanguage: 'en-US',
   provider: { '@id': SITE.url + '/#restaurant' },
   hasMenuSection: categories.map((c) => ({
@@ -197,12 +198,12 @@ function itemInner(item, labels) {
 const menuItem = (item, labels) => `<li class="item${item.featured ? ' boxed' : ''}">${itemInner(item, labels)}</li>`;
 const pickItem = (c, g, item) => {
   const name = c.id === 'pizza' ? item.name + ' pizza' : c.id === 'salads' ? item.name + ' salad' : item.name;
-  return `<li class="item"><a class="item-link" href="menu.html#${c.id}">${itemInner({ ...item, name }, g.labels)}</a></li>`;
+  return `<li class="item"><a class="item-link" href="/menu#${c.id}">${itemInner({ ...item, name }, g.labels)}</a></li>`;
 };
 
 function menuCategory(c) {
   const photos = (c.photos || []).length
-    ? `<div class="menu-photos">${c.photos.map((p) => `<figure><img src="${esc(p.src)}" width="${p.w || 1200}" height="${p.h || 900}" loading="lazy" alt="${esc(p.alt)}">${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ''}</figure>`).join('')}</div>`
+    ? `<div class="menu-photos">${c.photos.map((p) => `<figure><img src="${esc(abs(p.src))}" width="${p.w || 1200}" height="${p.h || 900}" loading="lazy" alt="${esc(p.alt)}">${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ''}</figure>`).join('')}</div>`
     : '';
   const groups = c.groups.map((g) => `<div class="menu-group">${g.title ? `<h3>${esc(g.title)}</h3>` : ''}${g.desc ? `<p class="group-desc">${esc(g.desc)}</p>` : ''}<ul class="items">${g.items.map((i) => menuItem(i, g.labels)).join('')}</ul></div>`).join('');
   return `<section class="menu-cat" id="${c.id}" aria-labelledby="h-${c.id}">
@@ -230,13 +231,13 @@ pages['index.html'] = layout({
       <p class="lede">Burgers, sandwiches, pizza, subs and dinners in Brockton. The roast beef and turkey are cooked fresh every day. Eat in, or call to order.</p>
       <p class="contact-line"><a href="tel:${SITE.tel1}">${SITE.phone1}</a><small>${SITE.street}, ${SITE.city}, ${SITE.state} ${SITE.zip}</small></p>
       <p class="status"><span data-status>Open Monday to Saturday, 11 am – 8:30 pm</span></p>
-      <div class="btn-row"><a class="btn" href="menu.html">See the menu</a><a class="btn btn-ghost" href="${MAPS}" rel="noopener">Get directions</a></div>
+      <div class="btn-row"><a class="btn" href="/menu">See the menu</a><a class="btn btn-ghost" href="${MAPS}" rel="noopener">Get directions</a></div>
     </div>
-    <div class="hero-photo"><img class="sign-photo" src="assets/photo-1.jpg" width="1024" height="576" alt="The dining room at Little Sami’s: red walls, a black-and-white checkered floor and plenty of tables" fetchpriority="high"></div>
+    <div class="hero-photo"><img class="sign-photo" src="/assets/photo-1.jpg" width="1024" height="576" alt="The dining room at Little Sami’s: red walls, a black-and-white checkered floor and plenty of tables" fetchpriority="high"></div>
   </div>
 </section>
 
-${homePhotos.length ? `<section class="section" aria-label="Food photos"><div class="wrap photos">${homePhotos.map((p) => `<figure><img class="sign-photo" src="${esc(p.src)}" width="${p.w || 1200}" height="${p.h || 900}" loading="lazy" alt="${esc(p.alt)}">${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ''}</figure>`).join('')}</div></section>` : ''}
+${homePhotos.length ? `<section class="section" aria-label="Food photos"><div class="wrap photos">${homePhotos.map((p) => `<figure><img class="sign-photo" src="${esc(abs(p.src))}" width="${p.w || 1200}" height="${p.h || 900}" loading="lazy" alt="${esc(p.alt)}">${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ''}</figure>`).join('')}</div></section>` : ''}
 
 <section class="section" aria-labelledby="visit-title">
   <div class="wrap two-col">
@@ -247,7 +248,7 @@ ${homePhotos.length ? `<section class="section" aria-label="Food photos"><div cl
       <p><strong>Allergies?</strong> Tell your server when you order.</p>
       <p>Free WiFi if you’re staying a while.</p>
     </div>
-    <figure class="visit-photo"><img class="sign-photo" src="assets/storefront.jpg" width="1100" height="619" loading="lazy" alt="Little Sami’s storefront at 1145 West Chestnut Street in Brockton, with the red sign above the door"><figcaption>${SITE.street}, ${SITE.city}. <a href="${MAPS}" rel="noopener">Directions</a></figcaption></figure>
+    <figure class="visit-photo"><img class="sign-photo" src="/assets/storefront.jpg" width="1100" height="619" loading="lazy" alt="Little Sami’s storefront at 1145 West Chestnut Street in Brockton, with the red sign above the door"><figcaption>${SITE.street}, ${SITE.city}. <a href="${MAPS}" rel="noopener">Directions</a></figcaption></figure>
   </div>
 </section>
 
@@ -257,7 +258,7 @@ ${homePhotos.length ? `<section class="section" aria-label="Food photos"><div cl
     <ul class="items" style="margin-top:.5rem">
 ${picks.map(({ c, g, i }) => '      ' + pickItem(c, g, i)).join('\n')}
     </ul>
-    <p class="browse">That’s a start. There’s also ${categories.filter((c) => !['signature', 'burgers'].includes(c.id)).map((c, n, arr) => `<a href="menu.html#${c.id}">${esc(c.nav.toLowerCase())}</a>${n < arr.length - 2 ? ', ' : n === arr.length - 2 ? ' and ' : ''}`).join('')}. <a href="menu.html"><strong>See the whole menu with prices.</strong></a></p>
+    <p class="browse">That’s a start. There’s also ${categories.filter((c) => !['signature', 'burgers'].includes(c.id)).map((c, n, arr) => `<a href="/menu#${c.id}">${esc(c.nav.toLowerCase())}</a>${n < arr.length - 2 ? ', ' : n === arr.length - 2 ? ' and ' : ''}`).join('')}. <a href="/menu"><strong>See the whole menu with prices.</strong></a></p>
   </div>
 </section>`,
 });
@@ -386,7 +387,7 @@ pages['privacy.html'] = layout({
 <h3>Information you give us</h3>
 <ul>
   <li><strong>By phone:</strong> when you order or ask a question, we may take your name, phone number, and delivery address (for deliveries) so we can prepare and deliver your order.</li>
-  <li><strong>By email or the contact form:</strong> the form on our <a href="contact.html">contact page</a> doesn’t send anything to a server. It opens your own email app with a message addressed to us. We receive only what you choose to send, and your email provider’s privacy policy applies to the message.</li>
+  <li><strong>By email or the contact form:</strong> the form on our <a href="/contact">contact page</a> doesn’t send anything to a server. It opens your own email app with a message addressed to us. We receive only what you choose to send, and your email provider’s privacy policy applies to the message.</li>
 </ul>
 <h3>Information stored on your device</h3>
 <p>If you use the Accessibility preferences button, the website saves your choices (such as text size or high contrast) in your browser’s local storage under the name <code>ls-a11y</code>, so they are remembered the next time you visit. This stays on your device. We don’t receive it, and you can clear it with “Reset to default” or by clearing your browser’s site data.</p>
@@ -459,7 +460,7 @@ pages['accessibility.html'] = layout({
   <li><strong>Stronger focus outline</strong>, to see where you are when using the keyboard.</li>
   <li><strong>Stop animations and smooth scrolling.</strong></li>
 </ul>
-<p>Your choices are saved on your device only (see our <a href="privacy.html">privacy policy</a>). The site also follows your device’s settings for reduced motion and increased contrast the first time you visit.</p>
+<p>Your choices are saved on your device only (see our <a href="/privacy">privacy policy</a>). The site also follows your device’s settings for reduced motion and increased contrast the first time you visit.</p>
 
 <h2>Other features</h2>
 <ul>
@@ -486,21 +487,19 @@ pages['accessibility.html'] = layout({
 </div></div>`,
 });
 
-/* ---------- 404 and old-URL redirect ---------- */
+/* ---------- 404 ---------- */
 pages['404.html'] = layout({
   file: '404.html', key: '', noindex: true,
   title: "Page not found | Little Sami's",
   description: "That page couldn't be found. Head to the Little Sami's menu or call (508) 436-4766.",
   body: `<section class="block page-head"><div class="wrap"><h1>Page not found</h1><p>Sorry, that page doesn’t exist.</p></div></section>
-<div class="wrap section"><div class="prose"><p>Try the <a href="menu.html">menu</a>, our <a href="contact.html">contact page</a>, or go back to the <a href="index.html">home page</a>. Or call us at <a href="tel:${SITE.tel1}">${SITE.phone1}</a>.</p></div></div>`,
+<div class="wrap section"><div class="prose"><p>Try the <a href="/menu">menu</a>, our <a href="/contact">contact page</a>, or go back to the <a href="/">home page</a>. Or call us at <a href="tel:${SITE.tel1}">${SITE.phone1}</a>.</p></div></div>`,
 });
-pages['contact-172601.html'] = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Contact | Little Sami's</title><link rel="canonical" href="${SITE.url}/contact.html"><meta http-equiv="refresh" content="0; url=contact.html"><meta name="robots" content="noindex"></head><body><p><a href="contact.html">Contact Little Sami’s</a></p></body></html>
-`;
 
 /* ---------- write everything ---------- */
 for (const [file, html] of Object.entries(pages)) writeFileSync(file, html);
 
-const sitemapPages = ['', 'menu.html', 'catering.html', 'contact.html', 'privacy.html', 'accessibility.html'];
+const sitemapPages = ['', 'menu', 'catering', 'contact', 'privacy', 'accessibility'];
 writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${sitemapPages.map((p) => `  <url><loc>${SITE.url}/${p}</loc><lastmod>${SITE.updated}</lastmod></url>`).join('\n')}
@@ -523,11 +522,11 @@ writeFileSync('llms.txt', `# Little Sami's
 
 ## Pages
 - [Home](${SITE.url}/): hours, delivery, location, FAQ
-- [Menu](${SITE.url}/menu.html): complete menu with prices
-- [Catering](${SITE.url}/catering.html): catering menu coming soon
-- [Contact](${SITE.url}/contact.html): phone, email, directions
-- [Privacy policy](${SITE.url}/privacy.html)
-- [Accessibility](${SITE.url}/accessibility.html)
+- [Menu](${SITE.url}/menu): complete menu with prices
+- [Catering](${SITE.url}/catering): catering menu coming soon
+- [Contact](${SITE.url}/contact): phone, email, directions
+- [Privacy policy](${SITE.url}/privacy)
+- [Accessibility](${SITE.url}/accessibility)
 
 ## Menu categories
 ${llmMenu}

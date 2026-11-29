@@ -70,7 +70,7 @@
       sw('focus', 'Stronger focus outline') +
       sw('motion', 'Stop animations and smooth scrolling') +
       '<div class="a11y-actions"><button type="button" id="a11y-reset">Reset to default</button>' +
-      '<a href="accessibility.html">Accessibility statement</a>' +
+      '<a href="/accessibility">Accessibility statement</a>' +
       '<button type="button" id="a11y-close">Close</button></div>';
 
     document.body.appendChild(toggle);

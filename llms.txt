@@ -11,11 +11,11 @@
 
 ## Pages
 - [Home](https://littlesamis.com/): hours, delivery, location, FAQ
-- [Menu](https://littlesamis.com/menu.html): complete menu with prices
-- [Catering](https://littlesamis.com/catering.html): catering menu coming soon
-- [Contact](https://littlesamis.com/contact.html): phone, email, directions
-- [Privacy policy](https://littlesamis.com/privacy.html)
-- [Accessibility](https://littlesamis.com/accessibility.html)
+- [Menu](https://littlesamis.com/menu): complete menu with prices
+- [Catering](https://littlesamis.com/catering): catering menu coming soon
+- [Contact](https://littlesamis.com/contact): phone, email, directions
+- [Privacy policy](https://littlesamis.com/privacy)
+- [Accessibility](https://littlesamis.com/accessibility)
 
 ## Menu categories
 - Sami's signature sandwiches: Pepper Jack Turkey, Sweet Italian Sausage, Chipotle Pastrami, Mahi Jack, Chicken Parm with Meatball Sandwich…
