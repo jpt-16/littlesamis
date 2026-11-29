@@ -16,7 +16,7 @@ There are no food photos yet. To add them, put the files in `assets/food/` and a
 
     photos: [{ src: 'assets/food/smokey.jpg', alt: 'The Smokey burger with pulled pork', caption: 'The Smokey', w: 1200, h: 900 }]
 
-then run `node build.mjs`. One or two big photos per category (Burgers, Mac & cheese, Pizza) works best. Shoot next to a window, real food on a real plate.
+then run `node build.mjs`. For the home page, add the same kind of entries to `homePhotos` (three shots of the Smokey, the mac & cheese and a pizza) and they appear between the hero and the hours. To replace the storefront photo, overwrite `assets/storefront.jpg` (a sunny or evening shot with the sign lit). One or two big photos per category (Burgers, Mac & cheese, Pizza) works best. Shoot next to a window, real food on a real plate.
 
 ## Things the owner should confirm
 - Subs price columns are labelled Small / Large and soups Cup / Bowl / Quart (the printed menu photo did not show column headings).

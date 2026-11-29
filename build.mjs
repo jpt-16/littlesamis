@@ -1,7 +1,7 @@
 // Generates the static site (HTML, sitemap, robots, llms.txt) from src/menu-data.mjs.
 // Usage: node build.mjs
 import { writeFileSync } from 'node:fs';
-import { categories, menuNotices } from './src/menu-data.mjs';
+import { categories, menuNotices, homePhotos } from './src/menu-data.mjs';
 
 const SITE = {
   name: "Little Sami's",
@@ -226,8 +226,8 @@ pages['index.html'] = layout({
 <section class="block hero" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <div>
-      <h1 id="hero-title">Burgers, sandwiches, pizza &amp; more in Brockton</h1>
-      <p class="lede">Pulled pork slow-cooked for five hours. Roast beef and turkey cooked fresh every day. Eleven kinds of mac &amp; cheese. Eat in, or call to order.</p>
+      <h1 id="hero-title">Pulled pork cooked for five hours. Mac &amp; cheese eleven ways.</h1>
+      <p class="lede">Burgers, sandwiches, pizza, subs and dinners in Brockton. The roast beef and turkey are cooked fresh every day. Eat in, or call to order.</p>
       <p class="contact-line"><a href="tel:${SITE.tel1}">${SITE.phone1}</a><small>${SITE.street}, ${SITE.city}, ${SITE.state} ${SITE.zip}</small></p>
       <p class="status"><span data-status>Open Monday to Saturday, 11 am – 8:30 pm</span></p>
       <div class="btn-row"><a class="btn" href="menu.html">See the menu</a><a class="btn btn-ghost" href="${MAPS}" rel="noopener">Get directions</a></div>
@@ -236,18 +236,18 @@ pages['index.html'] = layout({
   </div>
 </section>
 
+${homePhotos.length ? `<section class="section" aria-label="Food photos"><div class="wrap photos">${homePhotos.map((p) => `<figure><img class="sign-photo" src="${esc(p.src)}" width="${p.w || 1200}" height="${p.h || 900}" loading="lazy" alt="${esc(p.alt)}">${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ''}</figure>`).join('')}</div></section>` : ''}
+
 <section class="section" aria-labelledby="visit-title">
   <div class="wrap two-col">
     <div>
-      <h2 id="visit-title" class="rule-title">Hours</h2>
+      <h2 id="visit-title">Hours and delivery</h2>
       ${hoursList}
-    </div>
-    <div>
-      <h2 class="rule-title">Delivery and good to know</h2>
-      <p><strong>Delivery</strong> is Monday to Friday, 11 am to 1 pm, with a $30 minimum. Call to order.</p>
+      <p style="margin-top:1.5rem"><strong>Delivery</strong> is Monday to Friday, 11 am to 1 pm, with a $30 minimum. Call to order.</p>
       <p><strong>Allergies?</strong> Tell your server when you order.</p>
       <p>Free WiFi if you’re staying a while.</p>
     </div>
+    <figure class="visit-photo"><img class="sign-photo" src="assets/storefront.jpg" width="1100" height="619" loading="lazy" alt="Little Sami’s storefront at 1145 West Chestnut Street in Brockton, with the red sign above the door"><figcaption>${SITE.street}, ${SITE.city}. <a href="${MAPS}" rel="noopener">Directions</a></figcaption></figure>
   </div>
 </section>
 
@@ -258,13 +258,6 @@ pages['index.html'] = layout({
 ${picks.map(({ c, g, i }) => '      ' + pickItem(c, g, i)).join('\n')}
     </ul>
     <p class="browse">That’s a start. There’s also ${categories.filter((c) => !['signature', 'burgers'].includes(c.id)).map((c, n, arr) => `<a href="menu.html#${c.id}">${esc(c.nav.toLowerCase())}</a>${n < arr.length - 2 ? ', ' : n === arr.length - 2 ? ' and ' : ''}`).join('')}. <a href="menu.html"><strong>See the whole menu with prices.</strong></a></p>
-  </div>
-</section>
-
-<section class="section" aria-label="Photos">
-  <div class="wrap photos">
-    <figure><img class="sign-photo" src="assets/storefront.jpg" width="1100" height="619" loading="lazy" alt="Little Sami’s storefront at 1145 West Chestnut Street in Brockton, with the red sign above the door"><figcaption>${SITE.street}, ${SITE.city}</figcaption></figure>
-    <figure><img class="sign-photo" src="assets/photo-2.jpg" width="1067" height="800" loading="lazy" alt="The Little Sami’s logo painted on a red wall inside the restaurant"></figure>
   </div>
 </section>`,
 });

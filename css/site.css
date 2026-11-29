@@ -89,10 +89,10 @@ ul { padding-left: 1.2em; }
 /* ---------- Red blocks (hero, page heads) ---------- */
 .block { background: var(--block); color: var(--block-ink); }
 .block a:not(.btn) { color: var(--block-ink); }
-.block h1 { text-shadow: 3px 3px 0 #000; } /* echoes the black offset lettering in the logo */
 .hero { padding-block: clamp(2.25rem, 5vw, 4rem); }
 .hero-grid { display: grid; gap: 2.25rem; align-items: center; }
 @media (min-width: 860px) { .hero-grid { grid-template-columns: 1.1fr .9fr; } }
+.hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.5rem); }
 .hero .lede { font-size: 1.2rem; max-width: 34rem; }
 .contact-line { margin: 1.25rem 0 0; font-weight: 700; font-size: clamp(1.6rem, 3.6vw, 2.3rem); line-height: 1.2; }
 .contact-line a { text-decoration: none; }
@@ -129,6 +129,9 @@ ul { padding-left: 1.2em; }
 .photos { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 .photos figure { margin: 0; }
 .photos img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+.visit-photo { margin: 0; }
+.visit-photo img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+.visit-photo figcaption { padding-top: .8rem; color: var(--muted); font-size: .95rem; }
 .photos figcaption { padding-top: .8rem; color: var(--muted); font-size: .95rem; }
 
 dl.details { margin: 0; }
@@ -147,7 +150,8 @@ dl.details dd { margin: .1rem 0 0; }
 .menu-nav a:hover { border-bottom-color: var(--red); }
 
 .menu-cat { margin-bottom: 3.25rem; scroll-margin-top: 4.5rem; }
-.menu-cat > h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); border-bottom: 4px solid var(--red); padding-bottom: .25rem; margin-bottom: .6rem; }
+.menu-cat > h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin-bottom: .4rem; }
+.menu-cat + .menu-cat { border-top: 1px solid var(--line); padding-top: 2.5rem; }
 .cat-note { color: var(--muted); max-width: 52rem; }
 .menu-group { margin-top: 1.5rem; }
 .menu-group > h3 { font-size: 1.3rem; margin-bottom: .2rem; }
@@ -189,7 +193,7 @@ dl.details dd { margin: .1rem 0 0; }
 .hint { color: var(--muted); font-size: .95rem; margin: .3rem 0 0; }
 
 /* ---------- Footer ---------- */
-.site-footer { background: var(--footer); color: var(--footer-ink); }
+.site-footer { background: var(--footer); color: var(--footer-ink); padding-bottom: 4.5rem; } /* room for the floating Accessibility button */
 .footer-grid { display: grid; gap: 2rem; padding-block: 2.25rem; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
 .site-footer h2 { font-size: 1.05rem; margin-bottom: .5rem; }
 .site-footer a { color: var(--footer-ink); }
@@ -222,7 +226,7 @@ dl.details dd { margin: .1rem 0 0; }
   font-family: "Atkinson", "Segoe UI", system-ui, Arial, sans-serif; font-size: 16px; line-height: 1.45; letter-spacing: normal; word-spacing: normal;
 }
 @media (max-width: 699px) { .a11y-panel { bottom: 4.5rem; right: .75rem; } }
-.a11y-panel h2 { font-family: inherit; text-transform: none; font-size: 1.35rem; margin: 0 0 .15rem; color: #161312; text-shadow: none; }
+.a11y-panel h2 { font-family: inherit; text-transform: none; font-size: 1.35rem; margin: 0 0 .15rem; color: #161312; }
 .a11y-panel .sub { margin: 0 0 .9rem; color: #4a433b; font-size: .95rem; }
 .a11y-panel fieldset { border: 0; border-top: 1px solid #ddd3c3; margin: 0; padding: .8rem 0 .7rem; }
 .a11y-panel legend { font-weight: 700; padding: 0; float: left; width: 100%; margin-bottom: .45rem; }
@@ -270,7 +274,6 @@ html[data-contrast="high"] .nav a { color: #fff; }
 html[data-contrast="high"] .checker { background: repeating-conic-gradient(#fff 0 25%, #000 0 50%) 0 0 / 28px 28px; }
 html[data-contrast="high"] .checker.thin { background-size: 14px 14px; }
 html[data-contrast="high"] .block { border-bottom: 4px solid #ffe14d; }
-html[data-contrast="high"] .block h1 { text-shadow: none; }
 html[data-contrast="high"] .sign-photo { box-shadow: 8px 8px 0 #ffe14d; border-color: #fff; }
 html[data-contrast="high"] .btn { background: #ffe14d; border-color: #ffe14d; color: #000; }
 html[data-contrast="high"] .btn:hover, html[data-contrast="high"] .block .btn:hover { background: #fff; border-color: #fff; color: #000; }

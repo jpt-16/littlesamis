@@ -340,3 +340,7 @@ export const menuNotices = [
   'Before placing an order, please tell your server if anyone in your party has a food allergy.',
   'State meal tax is added to all prices. Prices, items and offers are subject to change without notice.',
 ];
+
+// Photos shown in a strip between the hero and the hours on the home page. Empty until the owner sends food photos.
+// Example: { src: 'assets/food/smokey.jpg', alt: 'The Smokey burger with pulled pork', caption: 'The Smokey', w: 1200, h: 900 }
+export const homePhotos = [];
