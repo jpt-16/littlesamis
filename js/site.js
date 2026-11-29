@@ -2,7 +2,7 @@
    1. Accessibility preferences panel (saved only in this browser)
    2. "Open now" status
    3. Menu search
-   4. Contact form -> opens the visitor's email app */
+   4. Contact form (sent through FormSubmit) */
 (function () {
   'use strict';
 
@@ -186,17 +186,39 @@
     input.form && input.form.addEventListener('submit', function (e) { e.preventDefault(); });
   }
 
-  /* ---------- 4. Contact form -> mailto ---------- */
+  /* ---------- 4. Contact form -> FormSubmit (formsubmit.co), emailed to the restaurant ---------- */
   function initForm() {
     var form = document.getElementById('contact-form');
-    if (!form) return;
+    var status = document.getElementById('form-status');
+    if (!form || !status) return;
+    function say(msg, kind) {
+      status.textContent = msg;
+      status.className = 'form-status ' + (kind || '');
+      status.focus();
+    }
+    if (/[?&]sent=1/.test(window.location.search)) {
+      say('Thanks. Your message has been sent. We’ll get back to you soon.', 'ok');
+    }
     form.addEventListener('submit', function (e) {
+      var url = form.getAttribute('data-ajax');
+      if (!window.fetch || !window.FormData || !url) return; // no JS fetch: normal form post
       e.preventDefault();
-      var n = form.elements.name.value.trim();
-      var em = form.elements.email.value.trim();
-      var m = form.elements.message.value.trim();
-      var body = m + '\n\n— ' + n + (em ? '\nReply to: ' + em : '');
-      window.location.href = 'mailto:littlesamis@outlook.com?subject=' + encodeURIComponent('Message from ' + n + ' (website)') + '&body=' + encodeURIComponent(body);
+      if (form.elements._honey && form.elements._honey.value) return; // spam trap
+      var btn = document.getElementById('form-send');
+      var label = btn.textContent;
+      btn.disabled = true; btn.textContent = 'Sending…';
+      fetch(url, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) })
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (res) {
+          if (res.ok && (res.d.success === true || res.d.success === 'true')) {
+            form.reset();
+            say('Thanks. Your message has been sent. We’ll get back to you soon.', 'ok');
+          } else { throw new Error('send failed'); }
+        })
+        .catch(function () {
+          say('Sorry, that didn’t send. Please call (508) 436-4766 or email littlesamis@outlook.com.', 'error');
+        })
+        .then(function () { btn.disabled = false; btn.textContent = label; });
     });
   }
 

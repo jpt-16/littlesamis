@@ -372,12 +372,18 @@ const contactBody = `
     </div>
     <div>
       <h2>Send a message</h2>
-      <form class="form" id="contact-form" action="mailto:${SITE.email}" method="get" enctype="text/plain">
+      <p id="form-status" class="form-status" role="status" aria-live="polite" tabindex="-1"></p>
+      <form class="form" id="contact-form" action="https://formsubmit.co/${SITE.email}" method="post" data-ajax="https://formsubmit.co/ajax/${SITE.email}">
+        <input type="hidden" name="_subject" value="Message from littlesamis.com">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="${SITE.url}/contact?sent=1">
+        <div class="trap" aria-hidden="true"><label>Leave this empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
         <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
         <div class="field"><label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
         <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required></textarea>
-          <p class="hint">Sending opens your email app with this message ready to send. We don’t store anything on this site. For orders, please call.</p></div>
-        <button class="btn" type="submit">Open email to send</button>
+          <p class="hint">Your message is emailed to us. For orders, please call.</p></div>
+        <button class="btn" type="submit" id="form-send">Send message</button>
       </form>
     </div>
   </div>
@@ -411,7 +417,7 @@ pages['privacy.html'] = layout({
 <h3>Information you give us</h3>
 <ul>
   <li><strong>By phone:</strong> when you order or ask a question, we may take your name, phone number, and delivery address (for deliveries) so we can prepare and deliver your order.</li>
-  <li><strong>By email or the contact form:</strong> the form on our <a href="/contact">contact page</a> doesn’t send anything to a server. It opens your own email app with a message addressed to us. We receive only what you choose to send, and your email provider’s privacy policy applies to the message.</li>
+  <li><strong>By email or the contact form:</strong> when you press “Send message” on our <a href="/contact">contact page</a>, the name, email address and message you typed are sent to FormSubmit (formsubmit.co), a form-forwarding service, which emails them to us. FormSubmit’s own privacy policy applies to that step. If you’d rather not use it, you can email or call us directly.</li>
 </ul>
 <h3>Information stored on your device</h3>
 <p>If you use the Accessibility preferences button, the website saves your choices (such as text size or high contrast) in your browser’s local storage under the name <code>ls-a11y</code>, so they are remembered the next time you visit. This stays on your device. We don’t receive it, and you can clear it with “Reset to default” or by clearing your browser’s site data.</p>
@@ -421,7 +427,7 @@ pages['privacy.html'] = layout({
   <li>The Google map only loads if you press “Show the map” (see “Links to other websites and the map” below).</li>
   <li>We don’t set advertising or tracking cookies.</li>
   <li>We don’t ask you to create an account or collect payment details through this website. Payment is taken in person or when you place an order with us.</li>
-  <li>Fonts and images on this site are served from the site itself, not from third-party font or image services. The only exception is the map, if you choose to load it.</li>
+  <li>Fonts and images on this site are served from the site itself, not from third-party font or image services. The only exceptions are the map, if you choose to load it, and the contact form when you send a message.</li>
 </ul>
 <h3>Server logs</h3>
 <p>Like most websites, the company that hosts this site may keep standard technical logs (such as IP address, browser type and the pages requested) for security and to keep the site running. We don’t use these logs to identify individual visitors.</p>

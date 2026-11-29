@@ -74,12 +74,18 @@
     </div>
     <div>
       <h2>Send a message</h2>
-      <form class="form" id="contact-form" action="mailto:littlesamis@outlook.com" method="get" enctype="text/plain">
+      <p id="form-status" class="form-status" role="status" aria-live="polite" tabindex="-1"></p>
+      <form class="form" id="contact-form" action="https://formsubmit.co/littlesamis@outlook.com" method="post" data-ajax="https://formsubmit.co/ajax/littlesamis@outlook.com">
+        <input type="hidden" name="_subject" value="Message from littlesamis.com">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://littlesamis.com/contact?sent=1">
+        <div class="trap" aria-hidden="true"><label>Leave this empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
         <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
         <div class="field"><label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
         <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required></textarea>
-          <p class="hint">Sending opens your email app with this message ready to send. We don’t store anything on this site. For orders, please call.</p></div>
-        <button class="btn" type="submit">Open email to send</button>
+          <p class="hint">Your message is emailed to us. For orders, please call.</p></div>
+        <button class="btn" type="submit" id="form-send">Send message</button>
       </form>
     </div>
   </div>
