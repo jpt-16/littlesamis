@@ -26,6 +26,8 @@ const money = (n) => '$' + n.toFixed(2);
 const json = (o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`;
 
 /* ---------- shared layout ---------- */
+const cardLogos = `<ul class="cards"><li><img src="/assets/cards/amex.svg" width="60" height="38" alt="American Express"></li><li><img src="/assets/cards/mastercard.svg" width="60" height="38" alt="Mastercard"></li><li><img src="/assets/cards/visa.svg" width="60" height="38" alt="Visa"></li></ul>`;
+
 const NAV = [
   ['/', 'Home', 'home'],
   ['/menu', 'Menu', 'menu'],
@@ -122,7 +124,7 @@ ${body}
       </ul>
     </div>
   </div>
-  <div class="wrap footer-base">© ${new Date(SITE.updated).getFullYear()} ${SITE.name} · We take American Express, Mastercard and Visa · Free WiFi · Doing it the right way</div>
+  <div class="wrap footer-base"><p>© ${new Date(SITE.updated).getFullYear()} ${SITE.name} · Free WiFi · Doing it the right way</p><div class="cards-wrap"><span>We take</span>${cardLogos}</div></div>
 </footer>
 <aside class="callbar" aria-label="Call to order"><a href="tel:${SITE.tel1}">Call to order<br>${SITE.phone1}</a></aside>
 <script src="/js/site.js" defer></script>
@@ -247,6 +249,7 @@ ${homePhotos.length ? `<section class="section" aria-label="Food photos"><div cl
       <p style="margin-top:1.5rem"><strong>Delivery</strong> is Monday to Friday, 11 am to 1 pm, with a $30 minimum. Call to order.</p>
       <p><strong>Allergies?</strong> Tell your server when you order.</p>
       <p>Free WiFi if you’re staying a while.</p>
+      <div class="cards-wrap"><span>We take</span>${cardLogos}</div>
     </div>
     <figure class="visit-photo"><img class="sign-photo" src="/assets/storefront.jpg" width="1100" height="619" loading="lazy" alt="Little Sami’s storefront at 1145 West Chestnut Street in Brockton, with the red sign above the door"><figcaption>${SITE.street}, ${SITE.city}. <a href="${MAPS}" rel="noopener">Directions</a></figcaption></figure>
   </div>
