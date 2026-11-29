@@ -253,8 +253,8 @@ pages['index.html'] = layout({
   <img class="hero-bg" src="/assets/photo-1.webp" width="1024" height="576" alt="The dining room at Little Sami’s: red walls, a black-and-white checkered floor and plenty of tables" fetchpriority="high">
   <div class="wrap">
     <div class="hero-panel block">
-      <h1 id="hero-title">Pulled pork cooked for five hours. Mac &amp; cheese eleven ways.</h1>
-      <p class="lede">Burgers, sandwiches, pizza, subs and dinners in Brockton. The roast beef and turkey are cooked fresh every day. Eat in, or call to order.</p>
+      <h1 id="hero-title">Burgers, gyros, chicken parm and pulled pork. Same kitchen.</h1>
+      <p class="lede">American comfort food with a Greek and Italian streak, on West Chestnut Street in Brockton.</p>
       <p class="contact-line"><a href="tel:${SITE.tel1}">${SITE.phone1}</a><small>${SITE.street}, ${SITE.city}, ${SITE.state} ${SITE.zip}</small></p>
       <p class="status"><span data-status>Open Monday to Saturday, 11 am – 8:30 pm</span></p>
       <div class="btn-row"><a class="btn" href="/menu">See the menu</a><a class="btn btn-ghost" href="${MAPS}" rel="noopener">Get directions</a></div>
