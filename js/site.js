@@ -41,12 +41,14 @@
     toggle.setAttribute('aria-controls', 'a11y-panel');
     toggle.innerHTML = iconSvg + '<span>Accessibility</span>';
 
-    var panel = document.createElement('div');
+    // A non-modal <dialog popover>: top layer, page stays usable while it is open
+    var native = typeof HTMLElement.prototype.showPopover === 'function';
+    var panel = document.createElement('dialog');
     panel.className = 'a11y-panel';
     panel.id = 'a11y-panel';
-    panel.setAttribute('role', 'dialog');
     panel.setAttribute('aria-labelledby', 'a11y-title');
-    panel.hidden = true;
+    if (native) panel.setAttribute('popover', 'manual'); else panel.hidden = true;
+    function isOpen() { return native ? panel.matches(':popover-open') : !panel.hidden; }
 
     function seg(name, legend, options) {
       var html = '<fieldset><legend>' + legend + '</legend><div class="seg">';
@@ -103,31 +105,31 @@
 
     function open() {
       sync();
-      panel.hidden = false;
+      if (native) panel.showPopover(); else { panel.hidden = false; panel.setAttribute('open', ''); }
       toggle.setAttribute('aria-expanded', 'true');
       var first = panel.querySelector('input:checked') || panel.querySelector('input');
       if (first) first.focus();
     }
     function close(returnFocus) {
-      panel.hidden = true;
+      if (native) panel.hidePopover(); else { panel.hidden = true; panel.removeAttribute('open'); }
       toggle.setAttribute('aria-expanded', 'false');
       if (returnFocus !== false) toggle.focus();
     }
-    toggle.addEventListener('click', function () { panel.hidden ? open() : close(); });
+    toggle.addEventListener('click', function () { isOpen() ? close() : open(); });
     panel.querySelector('#a11y-close').addEventListener('click', function () { close(); });
     panel.querySelector('#a11y-reset').addEventListener('click', function () {
       save(Object.assign({}, DEFAULTS)); apply(DEFAULTS); sync();
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !panel.hidden) { e.preventDefault(); close(); }
+      if (e.key === 'Escape' && isOpen()) { e.preventDefault(); close(); }
     });
     /* Close when focus leaves the panel and its button (keyboard users tabbing on) */
     document.addEventListener('focusin', function (e) {
-      if (!panel.hidden && !panel.contains(e.target) && e.target !== toggle) close(false);
+      if (isOpen() && !panel.contains(e.target) && e.target !== toggle) close(false);
     });
     /* Footer link opens the same panel */
     document.querySelectorAll('[data-open-a11y]').forEach(function (b) {
-      b.addEventListener('click', function () { if (panel.hidden) open(); else panel.querySelector('input').focus(); });
+      b.addEventListener('click', function () { if (!isOpen()) open(); else panel.querySelector('input').focus(); });
     });
   }
 
@@ -197,7 +199,7 @@
       status.focus();
     }
     if (/[?&]sent=1/.test(window.location.search)) {
-      say('Thanks. Your message has been sent. We’ll get back to you soon.', 'ok');
+      say('Message sent. We’ll reply by email.', 'ok');
     }
     form.addEventListener('submit', function (e) {
       var url = form.getAttribute('data-ajax');
@@ -212,11 +214,11 @@
         .then(function (res) {
           if (res.ok && (res.d.success === true || res.d.success === 'true')) {
             form.reset();
-            say('Thanks. Your message has been sent. We’ll get back to you soon.', 'ok');
+            say('Message sent. We’ll reply by email.', 'ok');
           } else { throw new Error('send failed'); }
         })
         .catch(function () {
-          say('Sorry, that didn’t send. Please call (508) 436-4766 or email littlesamis@outlook.com.', 'error');
+          say('Message not sent. Call (508) 436-4766 or email littlesamis@outlook.com instead.', 'error');
         })
         .then(function () { btn.disabled = false; btn.textContent = label; });
     });

@@ -60,6 +60,11 @@ function layout({ file, key, title, description, body, schema = [], ogImage = '/
         ],
       })
     : '';
+  const webpage = json({
+    '@context': 'https://schema.org', '@type': 'WebPage', '@id': url + '#webpage', url, name: title, description,
+    inLanguage: 'en-US', datePublished: SITE.updated, dateModified: SITE.updated,
+    isPartOf: { '@id': SITE.url + '/#website' }, about: { '@id': SITE.url + '/#restaurant' },
+  });
   return `<!doctype html>
 <html lang="en" data-size="0" data-contrast="normal">
 <head>
@@ -68,6 +73,9 @@ function layout({ file, key, title, description, body, schema = [], ogImage = '/
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url}">
+<meta name="author" content="${SITE.name}">
+<meta property="article:published_time" content="${SITE.updated}">
+<meta property="article:modified_time" content="${SITE.updated}">
 <meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}">
 <meta name="theme-color" content="#121010">
 <meta name="format-detection" content="telephone=yes">
@@ -89,6 +97,7 @@ function layout({ file, key, title, description, body, schema = [], ogImage = '/
 ${earlyPrefs}
 ${schema.map(json).join('\n')}
 ${crumbs}
+${webpage}
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -136,7 +145,7 @@ ${body}
       </ul>
     </div>
   </div>
-  <div class="wrap footer-base"><p>© ${new Date(SITE.updated).getFullYear()} ${SITE.name} · Free WiFi · Doing it the right way</p><div class="cards-wrap"><span>We take</span>${cardLogos}</div></div>
+  <div class="wrap footer-base"><p>© ${new Date(SITE.updated).getFullYear()} ${SITE.name}. Free WiFi for guests.</p><div class="cards-wrap"><span>We take</span>${cardLogos}</div></div>
 </footer>
 <aside class="callbar" aria-label="Call to order"><a href="tel:${SITE.tel1}">Call to order<br>${SITE.phone1}</a></aside>
 <script src="/js/site.js" defer></script>
@@ -170,6 +179,11 @@ const restaurantSchema = {
   areaServed: { '@type': 'City', name: 'Brockton, MA' },
   hasMenu: SITE.url + '/menu',
   sameAs: [SITE.facebook],
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE.url + '/#website',
+  name: SITE.name, url: SITE.url + '/', inLanguage: 'en-US', publisher: { '@id': SITE.url + '/#restaurant' },
 };
 
 const menuSchema = {
@@ -236,7 +250,7 @@ pages['index.html'] = layout({
   title: "Little Sami's – Burgers, Sandwiches & Pizza in Brockton, MA",
   description: "Little Sami's in Brockton, MA serves burgers, subs, pizza, mac and cheese, salads and dinners. Open Mon–Sat 11 am–8:30 pm. Call (508) 436-4766 to order.",
   ogImage: '/assets/photo-1.jpg',
-  schema: [restaurantSchema],
+  schema: [restaurantSchema, websiteSchema],
   body: `
 <section class="block hero" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
@@ -247,7 +261,7 @@ pages['index.html'] = layout({
       <p class="status"><span data-status>Open Monday to Saturday, 11 am – 8:30 pm</span></p>
       <div class="btn-row"><a class="btn" href="/menu">See the menu</a><a class="btn btn-ghost" href="${MAPS}" rel="noopener">Get directions</a></div>
     </div>
-    <div class="hero-photo"><img class="sign-photo" src="/assets/photo-1.jpg" width="1024" height="576" alt="The dining room at Little Sami’s: red walls, a black-and-white checkered floor and plenty of tables" fetchpriority="high"></div>
+    <div class="hero-photo"><img class="sign-photo" src="/assets/photo-1.webp" width="1024" height="576" alt="The dining room at Little Sami’s: red walls, a black-and-white checkered floor and plenty of tables" fetchpriority="high"></div>
   </div>
 </section>
 
@@ -263,7 +277,7 @@ ${homePhotos.length ? `<section class="section" aria-label="Food photos"><div cl
       <p>Free WiFi if you’re staying a while.</p>
       <div class="cards-wrap"><span>We take</span>${cardLogos}</div>
     </div>
-    <figure class="visit-photo"><img class="sign-photo" src="/assets/storefront.jpg" width="1100" height="619" loading="lazy" alt="Little Sami’s storefront at 1145 West Chestnut Street in Brockton, with the red sign above the door"><figcaption>${SITE.street}, ${SITE.city}. <a href="${MAPS}" rel="noopener">Directions</a></figcaption></figure>
+    <figure class="visit-photo"><img class="sign-photo" src="/assets/storefront.webp" width="1100" height="619" loading="lazy" alt="Little Sami’s storefront at 1145 West Chestnut Street in Brockton, with the red sign above the door"><figcaption>${SITE.street}, ${SITE.city}. <a href="${MAPS}" rel="noopener">Directions</a></figcaption></figure>
   </div>
 </section>
 
@@ -288,7 +302,7 @@ ${picks.map(({ c, g, i }) => '      ' + pickItem(c, g, i)).join('\n')}
 /* ---------- Menu ---------- */
 pages['menu.html'] = layout({
   file: 'menu.html', key: 'menu', breadcrumb: 'Menu',
-  title: "Menu – Burgers, Subs, Pizza, Mac & Cheese | Little Sami's Brockton, MA",
+  title: "Little Sami's Menu: Burgers, Subs, Pizza | Brockton, MA",
   description: "Full Little Sami's menu with prices: house burgers, signature sandwiches, subs, pizza, mac and cheese, steak tips, salads, burritos, stir fry and desserts in Brockton, MA.",
   schema: [restaurantSchema, menuSchema],
   body: `
@@ -325,7 +339,7 @@ ${menuNotices.map((n) => `  <p>${esc(n)}</p>`).join('\n')}
 /* ---------- Catering ---------- */
 pages['catering.html'] = layout({
   file: 'catering.html', key: 'catering', breadcrumb: 'Catering',
-  title: "Catering in Brockton, MA | Little Sami's",
+  title: "Catering in Brockton, MA | Little Sami's Restaurant",
   description: "Little Sami's catering menu in Brockton, MA is coming soon. Planning a party, office lunch or event? Call (508) 436-4766 or email us with your details.",
   schema: [restaurantSchema],
   body: `
@@ -379,10 +393,10 @@ const contactBody = `
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_next" value="${SITE.url}/contact?sent=1">
         <div class="trap" aria-hidden="true"><label>Leave this empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
-        <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
-        <div class="field"><label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-        <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required></textarea>
-          <p class="hint">Your message is emailed to us. For orders, please call.</p></div>
+        <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" enterkeyhint="next" required></div>
+        <div class="field"><label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" required></div>
+        <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" aria-describedby="f-hint" required></textarea>
+          <p class="hint" id="f-hint">Your message is emailed to us. For orders, please call.</p></div>
         <button class="btn" type="submit" id="form-send">Send message</button>
       </form>
     </div>
@@ -392,7 +406,7 @@ const contactBody = `
 </div>`;
 pages['contact.html'] = layout({
   file: 'contact.html', key: 'contact', breadcrumb: 'Contact',
-  title: "Contact & Directions | Little Sami's, 1145 W Chestnut St, Brockton, MA",
+  title: "Contact & Directions | Little Sami's, Brockton, MA",
   description: "Call (508) 436-4766 or (508) 436-4767, email littlesamis@outlook.com, or visit Little Sami's at 1145 West Chestnut Street, Brockton, MA 02301. Open Mon–Sat 11 am–8:30 pm.",
   schema: [restaurantSchema],
   body: contactBody,
@@ -401,8 +415,9 @@ pages['contact.html'] = layout({
 /* ---------- Privacy ---------- */
 pages['privacy.html'] = layout({
   file: 'privacy.html', key: 'privacy', breadcrumb: 'Privacy Policy',
-  title: "Privacy Policy | Little Sami's",
+  title: "Privacy Policy | Little Sami's Restaurant, Brockton MA",
   description: "How littlesamis.com handles your information. No accounts, no ads, no tracking cookies, and no analytics.",
+  schema: [restaurantSchema],
   body: `
 <section class="block page-head"><div class="wrap"><h1>Privacy policy</h1><p>Plain-language summary of what this website does and doesn’t do with your information.</p></div></section>
 <div class="wrap section"><div class="prose">
@@ -466,8 +481,9 @@ pages['privacy.html'] = layout({
 /* ---------- Accessibility ---------- */
 pages['accessibility.html'] = layout({
   file: 'accessibility.html', key: 'accessibility', breadcrumb: 'Accessibility',
-  title: "Accessibility Statement | Little Sami's",
+  title: "Accessibility Statement | Little Sami's, Brockton MA",
   description: "Little Sami's is committed to a website everyone can use. Learn about our accessibility features and preferences, and how to tell us about a problem.",
+  schema: [restaurantSchema],
   body: `
 <section class="block page-head"><div class="wrap"><h1>Accessibility</h1><p>We want everyone to be able to see our menu, find our hours and get in touch.</p></div></section>
 <div class="wrap section"><div class="prose">
@@ -524,7 +540,7 @@ pages['404.html'] = layout({
   file: '404.html', key: '', noindex: true,
   title: "Page not found | Little Sami's",
   description: "That page couldn't be found. Head to the Little Sami's menu or call (508) 436-4766.",
-  body: `<section class="block page-head"><div class="wrap"><h1>Page not found</h1><p>Sorry, that page doesn’t exist.</p></div></section>
+  body: `<section class="block page-head"><div class="wrap"><h1>Page not found</h1><p>That page doesn’t exist.</p></div></section>
 <div class="wrap section"><div class="prose"><p>Try the <a href="/menu">menu</a>, our <a href="/contact">contact page</a>, or go back to the <a href="/">home page</a>. Or call us at <a href="tel:${SITE.tel1}">${SITE.phone1}</a>.</p></div></div>`,
 });
 

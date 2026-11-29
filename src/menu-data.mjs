@@ -273,7 +273,7 @@ export const categories = [
         ],
       },
       {
-        title: 'Stir Fry',
+        title: 'Stir fry',
         desc: 'All stir fry dishes include peppers, mushrooms, onions, broccoli and stir fry sauce, served over your choice of penne or rice.',
         items: [
           { name: 'Stir fry with chicken', prices: [16.0] },
