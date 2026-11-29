@@ -344,18 +344,6 @@ html[data-contrast="high"] :focus-visible { outline-color: #ffbf00; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
-/* ---------- Print ---------- */
-@media print {
-  .skip-link, .site-header, .menu-tools, .menu-search, .map, .a11y-toggle, .a11y-panel, .callbar, .btn-row, .checker, .site-footer { display: none !important; }
-  body { background: #fff; color: #000; font-size: 11pt; }
-  .block { background: #fff !important; color: #000 !important; padding-block: 0 .5rem; }
-  .block h1 { color: #000; text-shadow: none; }
-  .menu-cat { break-inside: auto; margin-bottom: 1.25rem; }
-  .menu-cat > h2 { border-bottom: 2px solid #000; }
-  .items { grid-template-columns: 1fr 1fr; gap: 0 1.5rem; }
-  .item.boxed { border: 1px solid #000; }
-  a { color: #000; text-decoration: none; }
-}
 
 @media (max-width: 699px) {
   .brand img { width: 112px; }
@@ -364,6 +352,38 @@ html[data-contrast="high"] :focus-visible { outline-color: #ffbf00; }
   .nav { flex-wrap: nowrap; gap: 0; }
   .nav a { padding-inline: .5rem; font-size: 1rem; }
 }
-@media print { .menu-layout { display: block; } }
 @media (max-width: 359px) { .header-inner, .nav { flex-wrap: wrap; } }
 html[data-contrast="high"] .hero-panel { border-color: #fff; box-shadow: 8px 8px 0 #ffe14d; }
+
+/* ---------- Print: the menu prints like a printed menu (two columns, compact) ---------- */
+.print-only { display: none; }
+@media print {
+  @page { margin: .5in; }
+  .skip-link, .site-header, .menu-tools, .menu-search, .map, .a11y-toggle, .a11y-panel, .callbar, .btn-row, .checker, .site-footer, .no-results { display: none !important; }
+  html { font-size: 100%; }
+  body { background: #fff; color: #000; font-size: 9.5pt; line-height: 1.35; }
+  a, .block a:not(.btn) { color: #000 !important; text-decoration: none; }
+  .block { background: #fff !important; color: #000 !important; border: 0 !important; }
+  .page-head { padding: 0 0 .4rem; border-bottom: 2px solid #000; margin-bottom: .6rem; }
+  .page-head h1 { font-size: 22pt; color: #000; margin: 0; }
+  .page-head p { color: #000; font-size: 9.5pt; margin: .1rem 0 0; max-width: none; }
+  .print-only { display: block; }
+  .wrap { width: 100%; }
+  .section, .menu-layout { padding: 0; display: block; }
+  .menu-content { padding: 0; column-count: 2; column-gap: .4in; }
+  .menu-cat { margin: 0 0 .5rem; break-inside: auto; }
+  .menu-cat > h2 { font-size: 14pt; margin: .6rem 0 .15rem; padding-bottom: .1rem; border-bottom: 2px solid #000; break-after: avoid; }
+  .menu-cat + .menu-cat { border: 0; padding-top: 0; }
+  .menu-group { margin-top: .4rem; }
+  .menu-group > h3 { font-size: 10.5pt; margin: .3rem 0 0; break-after: avoid; }
+  .cat-note, .group-desc, .extras { color: #000; font-size: 8.5pt; margin: .1rem 0 .2rem; max-width: none; }
+  .items, .items.wide { column-count: 1 !important; display: block; }
+  .item { padding: .2rem 0; break-inside: avoid; }
+  .item-name { font-size: 9.5pt; }
+  .item-desc { font-size: 8.5pt; line-height: 1.25; color: #000; max-width: none; }
+  .prices { font-size: 9.5pt; }
+  .prices .lbl { font-size: 7.5pt; color: #000; }
+  .dots { border-bottom-color: #000; }
+  .item.boxed { border: 1px solid #000; padding: .2rem .35rem; margin: .2rem 0; }
+  .menu-notices { column-span: all; font-size: 8pt; color: #000; border-top: 1px solid #000; margin-top: .4rem; padding-top: .3rem; }
+}

@@ -301,6 +301,7 @@ pages['menu.html'] = layout({
   <div class="wrap">
     <h1>Menu</h1>
     <p>To order, call <a href="tel:${SITE.tel1}">${SITE.phone1}</a>. Add state meal tax to all prices.</p>
+    <p class="print-only">${SITE.name}, ${SITE.street}, ${SITE.city}, ${SITE.state} ${SITE.zip}. Open Monday to Saturday, 11 am to 8:30 pm.</p>
     <div class="btn-row"><button type="button" class="btn btn-ghost" onclick="window.print()">Print the menu</button></div>
   </div>
 </section>
