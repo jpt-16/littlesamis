@@ -92,7 +92,7 @@ function layout({ file, key, title, description, body, schema = [], ogImage = '/
 <meta name="twitter:image" content="${SITE.url}${ogImage}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/oswald-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/lilita-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
 ${earlyPrefs}
 ${schema.map(json).join('\n')}
@@ -249,16 +249,16 @@ pages['index.html'] = layout({
   ogImage: '/assets/photo-1.jpg',
   schema: [restaurantSchema, websiteSchema],
   body: `
-<section class="block hero" aria-labelledby="hero-title">
-  <div class="wrap hero-grid">
-    <div>
+<section class="hero" aria-labelledby="hero-title">
+  <img class="hero-bg" src="/assets/photo-1.webp" width="1024" height="576" alt="The dining room at Little Sami’s: red walls, a black-and-white checkered floor and plenty of tables" fetchpriority="high">
+  <div class="wrap">
+    <div class="hero-panel block">
       <h1 id="hero-title">Pulled pork cooked for five hours. Mac &amp; cheese eleven ways.</h1>
       <p class="lede">Burgers, sandwiches, pizza, subs and dinners in Brockton. The roast beef and turkey are cooked fresh every day. Eat in, or call to order.</p>
       <p class="contact-line"><a href="tel:${SITE.tel1}">${SITE.phone1}</a><small>${SITE.street}, ${SITE.city}, ${SITE.state} ${SITE.zip}</small></p>
       <p class="status"><span data-status>Open Monday to Saturday, 11 am – 8:30 pm</span></p>
       <div class="btn-row"><a class="btn" href="/menu">See the menu</a><a class="btn btn-ghost" href="${MAPS}" rel="noopener">Get directions</a></div>
     </div>
-    <div class="hero-photo"><img class="sign-photo" src="/assets/photo-1.webp" width="1024" height="576" alt="The dining room at Little Sami’s: red walls, a black-and-white checkered floor and plenty of tables" fetchpriority="high"></div>
   </div>
 </section>
 

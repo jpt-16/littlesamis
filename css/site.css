@@ -1,10 +1,10 @@
 /* Little Sami's — site styles
    Identity comes from the room: red walls, black-and-white checkered floor, the painted logo.
    Big red blocks, a checkered divider, white pages, black footer.
-   Oswald is used only for H1s (the "sign"); everything else is Atkinson in sentence case.
+   Lilita One is used only for H1s (the "sign", close to the logo's lettering); everything else is Atkinson in sentence case.
    All colour flows through the tokens so the accessibility panel only has to override tokens. */
 
-@font-face { font-family: "Oswald"; font-weight: 700; font-style: normal; font-display: swap; src: url("../fonts/oswald-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Lilita One"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/lilita-one-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Atkinson"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/atkinson-hyperlegible-next-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Atkinson"; font-weight: 700; font-style: normal; font-display: swap; src: url("../fonts/atkinson-hyperlegible-next-latin-700-normal.woff2") format("woff2"); }
 
@@ -22,7 +22,7 @@
   --footer-ink: #f6f1e8;
   --focus: #0b57d0;
   --font-body: "Atkinson", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
-  --font-sign: "Oswald", "Arial Narrow", Impact, sans-serif;
+  --font-sign: "Lilita One", "Arial Rounded MT Bold", system-ui, sans-serif;
   --lh: 1.6;
   --ls: normal;
   --ws: normal;
@@ -40,7 +40,7 @@ img { max-width: 100%; height: auto; display: block; }
 a { color: var(--link); text-underline-offset: 0.18em; }
 a:hover { text-decoration-thickness: 2px; }
 h1, h2, h3 { margin: 0 0 .5em; line-height: 1.15; text-wrap: balance; }
-h1 { font-family: var(--font-sign); font-weight: 700; text-transform: uppercase; letter-spacing: .01em; font-size: clamp(2.3rem, 6vw, 4rem); }
+h1 { font-family: var(--font-sign); font-weight: 400; letter-spacing: .01em; font-size: clamp(2.3rem, 6vw, 4rem); }
 h2 { font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.1rem); }
 h3 { font-weight: 700; font-size: 1.2rem; }
 p { margin: 0 0 1em; text-wrap: pretty; }
@@ -91,12 +91,18 @@ ul { padding-left: 1.2em; }
 /* ---------- Red blocks (hero, page heads) ---------- */
 .block { background: var(--block); color: var(--block-ink); }
 .block a:not(.btn) { color: var(--block-ink); }
-.hero { padding-block: clamp(2.25rem, 5vw, 4rem); }
-.hero-grid { display: grid; gap: 2.25rem; align-items: center; }
-@media (min-width: 860px) { .hero-grid { grid-template-columns: 1.1fr .9fr; } }
-.hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.5rem); }
-.hero .lede { font-size: 1.2rem; max-width: 34rem; text-wrap: pretty; }
-.hero h1 { max-width: 13em; text-wrap: balance; }
+.hero { position: relative; min-height: 600px; display: flex; align-items: flex-end; padding-block: 3rem; background: #222; }
+.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero > .wrap { position: relative; }
+.hero-panel { padding: 1.75rem 2rem 2rem; max-width: 36rem; border: 5px solid #fff; box-shadow: 10px 10px 0 #000; }
+.hero-panel h1 { font-size: clamp(2.1rem, 4.4vw, 3.2rem); line-height: 1.1; margin-bottom: .5em; }
+.hero-panel .lede { font-size: 1.15rem; margin-bottom: 0; text-wrap: pretty; }
+@media (max-width: 699px) {
+  .hero { display: block; min-height: 0; padding: 0; }
+  .hero-bg { position: static; height: 52vw; }
+  .hero > .wrap { width: 100%; }
+  .hero-panel { border: 0; box-shadow: none; max-width: none; padding: 1.5rem 1rem 2rem; }
+}
 .contact-line { margin: 1.25rem 0 0; font-weight: 700; font-size: clamp(1.6rem, 3.6vw, 2.3rem); line-height: 1.2; }
 .contact-line a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
 .contact-line a:hover { text-decoration-thickness: 4px; }
@@ -294,7 +300,7 @@ html[data-size="3"] { font-size: 150%; }
 html[data-size] .a11y-toggle, html[data-size] .a11y-panel { font-size: 16px; }
 
 html[data-font="easy"] { --font-body: Verdana, Tahoma, "DejaVu Sans", sans-serif; --font-sign: Verdana, Tahoma, "DejaVu Sans", sans-serif; }
-html[data-font="easy"] h1 { text-transform: none; letter-spacing: 0; }
+html[data-font="easy"] h1 { letter-spacing: 0; }
 html[data-font="easy"] body { letter-spacing: .03em; }
 
 html[data-spacing="roomy"] { --lh: 1.9; --ls: .04em; --ws: .16em; }
@@ -360,3 +366,4 @@ html[data-contrast="high"] :focus-visible { outline-color: #ffbf00; }
 }
 @media print { .menu-layout { display: block; } }
 @media (max-width: 359px) { .header-inner, .nav { flex-wrap: wrap; } }
+html[data-contrast="high"] .hero-panel { border-color: #fff; box-shadow: 8px 8px 0 #ffe14d; }
