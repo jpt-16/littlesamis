@@ -105,7 +105,7 @@ ${webpage}
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="Little Sami's, home"><img src="/assets/logo.jpg" width="170" height="88" alt="Little Sami's"></a>
     <nav class="nav" aria-label="Main">
-      ${NAV.map(([href, label, k]) => `<a href="${href}"${k === key ? ' aria-current="page"' : ''}>${label}</a>`).join('\n      ')}
+      ${NAV.map(([href, label, k]) => `<a href="${href}"${k === 'home' ? ' class="nav-home"' : ''}${k === key ? ' aria-current="page"' : ''}>${label}</a>`).join('\n      ')}
     </nav>
   </div>
 </header>
@@ -119,6 +119,7 @@ ${body}
     <div>
       <h2>Visit</h2>
       <address>${SITE.street}<br>${SITE.city}, ${SITE.state} ${SITE.zip}<br><a href="${MAPS}" rel="noopener">Directions</a></address>
+      <p style="margin-top:.75rem">Monday to Saturday, 11 am – 8:30 pm<br>Closed Sunday</p>
     </div>
     <div>
       <h2>Call or write</h2>
@@ -128,10 +129,6 @@ ${body}
         <li><a href="mailto:${SITE.email}">${SITE.email}</a></li>
         <li><a href="${SITE.facebook}" rel="noopener">Facebook</a></li>
       </ul>
-    </div>
-    <div>
-      <h2>Hours</h2>
-      <p>Monday to Saturday<br>11 am – 8:30 pm<br>Closed Sunday</p>
     </div>
     <div>
       <h2>Site</h2>
@@ -267,34 +264,28 @@ pages['index.html'] = layout({
 
 ${homePhotos.length ? `<section class="section" aria-label="Food photos"><div class="wrap photos">${homePhotos.map((p) => `<figure><img class="sign-photo" src="${esc(abs(p.src))}" width="${p.w || 1200}" height="${p.h || 900}" loading="lazy" alt="${esc(p.alt)}">${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ''}</figure>`).join('')}</div></section>` : ''}
 
+<section class="section soft" aria-labelledby="menu-title">
+  <div class="wrap">
+    <h2 id="menu-title" class="rule-title">From the menu</h2>
+    <ul class="items wide" style="margin-top:.5rem">
+${picks.map(({ c, g, i }) => '      ' + pickItem(c, g, i)).join('\n')}
+    </ul>
+    <p class="browse">That’s a start. There’s also ${categories.filter((c) => !['signature', 'burgers'].includes(c.id)).map((c, n, arr) => `<a href="/menu#${c.id}">${esc(c.nav.toLowerCase())}</a>${n < arr.length - 2 ? ', ' : n === arr.length - 2 ? ' and ' : ''}`).join('')}. <a href="/menu"><strong>See the whole menu with prices.</strong></a></p>
+  </div>
+</section>
+
 <section class="section" aria-labelledby="visit-title">
-  <div class="wrap two-col">
+  <div class="wrap two-col find">
     <div>
-      <h2 id="visit-title">Hours and delivery</h2>
+      <h2 id="visit-title">Find us</h2>
+      <p class="addr"><strong>${SITE.street}<br>${SITE.city}, ${SITE.state} ${SITE.zip}</strong><br><a href="${MAPS}" rel="noopener">Get directions</a></p>
       ${hoursList}
       <p style="margin-top:1.5rem"><strong>Delivery</strong> is Monday to Friday, 11 am to 1 pm, with a $30 minimum. Call to order.</p>
       <p><strong>Allergies?</strong> Tell your server when you order.</p>
       <p>Free WiFi if you’re staying a while.</p>
       <div class="cards-wrap"><span>We take</span>${cardLogos}</div>
     </div>
-    <figure class="visit-photo"><img class="sign-photo" src="/assets/storefront.webp" width="1100" height="619" loading="lazy" alt="Little Sami’s storefront at 1145 West Chestnut Street in Brockton, with the red sign above the door"><figcaption>${SITE.street}, ${SITE.city}. <a href="${MAPS}" rel="noopener">Directions</a></figcaption></figure>
-  </div>
-</section>
-
-<section class="section" style="padding-top:0" aria-labelledby="map-title">
-  <div class="wrap">
-    <h2 id="map-title">Find us</h2>
     ${mapBlock}
-  </div>
-</section>
-
-<section class="section soft" aria-labelledby="menu-title">
-  <div class="wrap">
-    <h2 id="menu-title" class="rule-title">From the menu</h2>
-    <ul class="items" style="margin-top:.5rem">
-${picks.map(({ c, g, i }) => '      ' + pickItem(c, g, i)).join('\n')}
-    </ul>
-    <p class="browse">That’s a start. There’s also ${categories.filter((c) => !['signature', 'burgers'].includes(c.id)).map((c, n, arr) => `<a href="/menu#${c.id}">${esc(c.nav.toLowerCase())}</a>${n < arr.length - 2 ? ', ' : n === arr.length - 2 ? ' and ' : ''}`).join('')}. <a href="/menu"><strong>See the whole menu with prices.</strong></a></p>
   </div>
 </section>`,
 });
@@ -320,19 +311,17 @@ pages['menu.html'] = layout({
   </form>
   <p id="result-count" class="result-count" role="status" aria-live="polite"></p>
 </div>
-<div class="menu-tools">
-  <div class="wrap">
-    <nav aria-label="Menu sections"><ul class="menu-nav">
-${categories.map((c) => `      <li><a href="#${c.id}">${esc(c.nav)}</a></li>`).join('\n')}
-    </ul></nav>
-  </div>
-</div>
-<div class="wrap section" style="padding-top:2rem">
+<div class="wrap menu-layout">
+  <nav class="menu-tools" aria-label="Menu sections"><ul class="menu-nav">
+${categories.map((c) => `    <li><a href="#${c.id}">${esc(c.nav)}</a></li>`).join('\n')}
+  </ul></nav>
+  <div class="menu-content">
 ${categories.map(menuCategory).join('\n')}
 <p id="no-results" class="no-results" hidden>Nothing on the menu matches that. Try a shorter word, or call us at <a href="tel:${SITE.tel1}">${SITE.phone1}</a>.</p>
 <div class="menu-notices">
 ${menuNotices.map((n) => `  <p>${esc(n)}</p>`).join('\n')}
 </div>
+  </div>
 </div>`,
 });
 

@@ -188,6 +188,22 @@
     input.form && input.form.addEventListener('submit', function (e) { e.preventDefault(); });
   }
 
+  /* ---------- 3b. Menu: mark the section in view in the section list ---------- */
+  function initSpy() {
+    var nav = document.querySelector('.menu-nav');
+    if (!nav || !('IntersectionObserver' in window)) return;
+    var links = {};
+    nav.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting || !links[e.target.id]) return;
+        Object.keys(links).forEach(function (k) { links[k].removeAttribute('aria-current'); });
+        links[e.target.id].setAttribute('aria-current', 'true');
+      });
+    }, { rootMargin: '-15% 0px -75% 0px' });
+    document.querySelectorAll('.menu-cat').forEach(function (s) { io.observe(s); });
+  }
+
   /* ---------- 4. Contact form -> FormSubmit (formsubmit.co), emailed to the restaurant ---------- */
   function initForm() {
     var form = document.getElementById('contact-form');
@@ -244,6 +260,6 @@
     });
   }
 
-  function init() { buildPanel(); initStatus(); initSearch(); initForm(); initMap(); }
+  function init() { buildPanel(); initStatus(); initSearch(); initSpy(); initForm(); initMap(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

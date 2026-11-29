@@ -3,7 +3,7 @@
 // Optional: add `photos: [{ src: 'assets/food/smokey.jpg', alt: '…', caption: '…', w: 1200, h: 900 }]` to a category
 // and the photos appear above its list. Edit this file, then run `node build.mjs` to regenerate menu.html.
 
-export const categories = [
+const allCategories = [
   {
     id: 'signature',
     title: "Sami's signature sandwiches",
@@ -334,6 +334,10 @@ export const categories = [
     ],
   },
 ];
+
+// Order on the page: the food they're known for first.
+const ORDER = ['signature', 'burgers', 'mac', 'pizza', 'subs', 'rollups', 'dinners', 'salads', 'soups', 'wraps', 'pasta', 'sides', 'desserts'];
+export const categories = ORDER.map((id) => allCategories.find((c) => c.id === id));
 
 export const menuNotices = [
   'Consumer advisory: eating raw or undercooked meat, poultry or seafood poses a risk to your health.',
