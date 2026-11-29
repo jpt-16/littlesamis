@@ -28,6 +28,18 @@ const json = (o) => `<script type="application/ld+json">${JSON.stringify(o)}</sc
 /* ---------- shared layout ---------- */
 const cardLogos = `<ul class="cards"><li><img src="/assets/cards/amex.svg" width="60" height="38" alt="American Express"></li><li><img src="/assets/cards/mastercard.svg" width="60" height="38" alt="Mastercard"></li><li><img src="/assets/cards/visa.svg" width="60" height="38" alt="Visa"></li></ul>`;
 
+const MAP_EMBED = 'https://www.google.com/maps?q=' + encodeURIComponent(`${SITE.name}, ${SITE.street}, ${SITE.city}, ${SITE.state} ${SITE.zip}`) + '&z=16&output=embed';
+const mapBlock = `<div class="map sign-photo" data-map-src="${MAP_EMBED}" data-map-title="Map showing Little Sami’s at ${SITE.street}, ${SITE.city}, ${SITE.state}">
+  <div class="map-placeholder block">
+    <p class="map-addr"><strong>${SITE.name}</strong><br>${SITE.street}<br>${SITE.city}, ${SITE.state} ${SITE.zip}</p>
+    <div class="btn-row">
+      <button type="button" class="btn" data-load-map>Show the map</button>
+      <a class="btn btn-ghost" href="${MAPS}" rel="noopener">Open in Google Maps</a>
+    </div>
+    <p class="map-note">The map is provided by Google. It loads only when you press “Show the map”.</p>
+  </div>
+</div>`;
+
 const NAV = [
   ['/', 'Home', 'home'],
   ['/menu', 'Menu', 'menu'],
@@ -255,6 +267,13 @@ ${homePhotos.length ? `<section class="section" aria-label="Food photos"><div cl
   </div>
 </section>
 
+<section class="section" style="padding-top:0" aria-labelledby="map-title">
+  <div class="wrap">
+    <h2 id="map-title">Find us</h2>
+    ${mapBlock}
+  </div>
+</section>
+
 <section class="section soft" aria-labelledby="menu-title">
   <div class="wrap">
     <h2 id="menu-title" class="rule-title">From the menu</h2>
@@ -362,6 +381,8 @@ const contactBody = `
       </form>
     </div>
   </div>
+  <h2 id="map-title" style="margin-top:3rem">Find us</h2>
+  ${mapBlock}
 </div>`;
 pages['contact.html'] = layout({
   file: 'contact.html', key: 'contact', breadcrumb: 'Contact',
@@ -397,9 +418,10 @@ pages['privacy.html'] = layout({
 <h3>Information we do not collect</h3>
 <ul>
   <li>We don’t use analytics, advertising or social media tracking scripts.</li>
+  <li>The Google map only loads if you press “Show the map” (see “Links to other websites and the map” below).</li>
   <li>We don’t set advertising or tracking cookies.</li>
   <li>We don’t ask you to create an account or collect payment details through this website. Payment is taken in person or when you place an order with us.</li>
-  <li>Fonts and images on this site are served from the site itself, not from third-party font or image services.</li>
+  <li>Fonts and images on this site are served from the site itself, not from third-party font or image services. The only exception is the map, if you choose to load it.</li>
 </ul>
 <h3>Server logs</h3>
 <p>Like most websites, the company that hosts this site may keep standard technical logs (such as IP address, browser type and the pages requested) for security and to keep the site running. We don’t use these logs to identify individual visitors.</p>
@@ -414,8 +436,9 @@ pages['privacy.html'] = layout({
 <h2>Who we share it with</h2>
 <p>We don’t sell or rent your personal information. We share it only with people who help us serve you (for example, a delivery driver who needs your address, or a payment processor handling a card payment), or where the law requires it.</p>
 
-<h2>Links to other websites</h2>
-<p>Our pages link to services we don’t control, such as Google Maps (directions) and Facebook. If you follow those links, the other service’s privacy policy applies, and it may collect information about your visit.</p>
+<h2>Links to other websites and the map</h2>
+<p>The home and contact pages include a Google Map. It does not load when you open the page. Nothing is sent to Google until you press “Show the map”. When you do, Google’s servers receive your IP address and browser details, and Google may set cookies, under <a href="https://policies.google.com/privacy" rel="noopener">Google’s privacy policy</a>. If you’d rather not load it, use the “Open in Google Maps” link or the address above it.</p>
+<p>Our pages also link to other services we don’t control, such as Facebook. If you follow those links, the other service’s privacy policy applies, and it may collect information about your visit.</p>
 
 <h2>How long we keep information</h2>
 <p>We keep order and inquiry information only as long as we need it for the purposes above, or as the law requires.</p>
@@ -478,7 +501,7 @@ pages['accessibility.html'] = layout({
 
 <h2>Known limitations</h2>
 <ul>
-  <li>Google Maps and Facebook, which we link to, are run by other companies and have their own accessibility.</li>
+  <li>The interactive Google Map and Facebook are run by other companies and have their own accessibility. The address, hours and a directions link are always given as plain text next to the map.</li>
   <li>The “Open now” message uses Eastern time and may not reflect holiday or weather closures. Call us if you’re unsure.</li>
 </ul>
 

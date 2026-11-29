@@ -200,6 +200,26 @@
     });
   }
 
-  function init() { buildPanel(); initStatus(); initSearch(); initForm(); }
+  /* ---------- 5. Google map: loads only when asked ---------- */
+  function initMap() {
+    document.querySelectorAll('[data-map-src]').forEach(function (box) {
+      var btn = box.querySelector('[data-load-map]');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = box.getAttribute('data-map-src');
+        f.title = box.getAttribute('data-map-title');
+        f.loading = 'lazy';
+        f.referrerPolicy = 'no-referrer-when-downgrade';
+        f.allowFullscreen = true;
+        box.innerHTML = '';
+        box.classList.add('loaded');
+        box.appendChild(f);
+        f.focus();
+      });
+    });
+  }
+
+  function init() { buildPanel(); initStatus(); initSearch(); initForm(); initMap(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
