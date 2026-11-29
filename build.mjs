@@ -82,35 +82,35 @@ ${crumbs}
     <a class="brand" href="index.html" aria-label="Little Sami's, home"><img src="assets/logo.jpg" width="170" height="88" alt="Little Sami's"></a>
     <nav class="nav" aria-label="Main">
       ${NAV.map(([href, label, k]) => `<a href="${href}"${k === key ? ' aria-current="page"' : ''}>${label}</a>`).join('\n      ')}
-      <a class="btn" href="tel:${SITE.tel1}">Call ${SITE.phone1}</a>
     </nav>
   </div>
 </header>
+<div class="checker thin" aria-hidden="true"></div>
 <main id="main" tabindex="-1">
 ${body}
 </main>
+<div class="checker" aria-hidden="true"></div>
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
-      <h2>Visit us</h2>
-      <address>${SITE.name}<br>${SITE.street}<br>${SITE.city}, ${SITE.state} ${SITE.zip}<br><a href="${MAPS}" rel="noopener">Get directions</a></address>
+      <h2>Visit</h2>
+      <address>${SITE.street}<br>${SITE.city}, ${SITE.state} ${SITE.zip}<br><a href="${MAPS}" rel="noopener">Directions</a></address>
     </div>
     <div>
-      <h2>Order &amp; contact</h2>
+      <h2>Call or write</h2>
       <ul>
         <li><a href="tel:${SITE.tel1}">${SITE.phone1}</a></li>
         <li><a href="tel:${SITE.tel2}">${SITE.phone2}</a></li>
         <li><a href="mailto:${SITE.email}">${SITE.email}</a></li>
-        <li><a href="${SITE.facebook}" rel="noopener">Facebook: @littlesamiskitchen</a></li>
+        <li><a href="${SITE.facebook}" rel="noopener">Facebook</a></li>
       </ul>
     </div>
     <div>
       <h2>Hours</h2>
-      <p>Monday–Saturday<br>11 am – 8:30 pm<br>Closed Sunday</p>
-      <p>Delivery Monday–Friday<br>11 am – 1 pm · $30 minimum</p>
+      <p>Monday to Saturday<br>11 am – 8:30 pm<br>Closed Sunday</p>
     </div>
     <div>
-      <h2>More</h2>
+      <h2>Site</h2>
       <ul>
         <li><a href="menu.html">Menu</a></li>
         <li><a href="catering.html">Catering</a></li>
@@ -121,8 +121,9 @@ ${body}
       </ul>
     </div>
   </div>
-  <div class="wrap footer-base">© ${new Date(SITE.updated).getFullYear()} ${SITE.name}. Burgers, sandwiches, pizza &amp; more in ${SITE.city}, ${SITE.state}.</div>
+  <div class="wrap footer-base">© ${new Date(SITE.updated).getFullYear()} ${SITE.name} · We take American Express, Mastercard and Visa · Free WiFi · Doing it the right way</div>
 </footer>
+<aside class="callbar" aria-label="Call to order"><a href="tel:${SITE.tel1}">Call to order<br>${SITE.phone1}</a></aside>
 <script src="js/site.js" defer></script>
 </body>
 </html>
@@ -177,32 +178,11 @@ const menuSchema = {
   })),
 };
 
-const faqs = [
-  ['What are Little Sami’s hours?', 'We are open Monday through Saturday from 11 am to 8:30 pm. We are closed on Sundays.'],
-  ['Where is Little Sami’s located?', `We are at ${SITE.street}, ${SITE.city}, ${SITE.state} ${SITE.zip}.`],
-  ['How do I place an order?', `Call us at ${SITE.phone1} or ${SITE.phone2}. You can also eat in at our ${SITE.city} restaurant.`],
-  ['Does Little Sami’s deliver?', 'Yes. We deliver Monday through Friday from 11 am to 1 pm, with a $30 minimum for delivery.'],
-  ['What forms of payment do you accept?', 'We accept American Express, Mastercard and Visa.'],
-  ['What is on the menu?', 'Burgers, subs, signature sandwiches, chicken roll ups, pizza, mac and cheese, dinners, salads, soups, burritos, quesadillas, pasta, stir fry, wings and other starters, sides and desserts.'],
-  ['Do you have vegetarian or gluten-free options?', 'We have a veggie sub, garden, Greek and other salads, eggplant parmesan, pasta, and mac and cheese. Veggie or turkey burgers can be substituted at no extra charge, and gluten free wraps are available for roll ups. If anyone in your party has a food allergy, please tell your server before ordering.'],
-  ['Do you offer catering?', 'Our catering menu is coming soon. Call or email us with your event details in the meantime.'],
-  ['Is there WiFi?', 'Yes, free WiFi is available.'],
-];
-const faqSchema = {
-  '@context': 'https://schema.org', '@type': 'FAQPage',
-  mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
-};
-
 /* ---------- pieces ---------- */
-const hoursList = `<ul class="hours-list">
-  <li data-day="1"><span>Monday</span><span>11 am – 8:30 pm</span></li>
-  <li data-day="2"><span>Tuesday</span><span>11 am – 8:30 pm</span></li>
-  <li data-day="3"><span>Wednesday</span><span>11 am – 8:30 pm</span></li>
-  <li data-day="4"><span>Thursday</span><span>11 am – 8:30 pm</span></li>
-  <li data-day="5"><span>Friday</span><span>11 am – 8:30 pm</span></li>
-  <li data-day="6"><span>Saturday</span><span>11 am – 8:30 pm</span></li>
-  <li data-day="0"><span>Sunday</span><span>Closed</span></li>
-</ul>`;
+const hoursList = `<table class="hours"><caption class="visually-hidden">Opening hours</caption><tbody>
+  <tr><th scope="row">Monday to Saturday</th><td>11 am – 8:30 pm</td></tr>
+  <tr><th scope="row">Sunday</th><td>Closed</td></tr>
+</tbody></table>`;
 
 function priceHtml(item, labels) {
   return item.prices.map((p, i) => {
@@ -211,101 +191,80 @@ function priceHtml(item, labels) {
   }).join('');
 }
 
-function menuItem(item, labels) {
-  return `<li class="item${item.featured ? ' featured-item' : ''}"><div class="item-top"><p class="item-name">${esc(item.name)}${item.featured ? '<span class="flag">Featured</span>' : ''}</p><p class="prices" style="margin-block:0">${priceHtml(item, labels)}</p></div>${item.desc ? `<p class="item-desc">${esc(item.desc)}</p>` : ''}</li>`;
+function itemInner(item, labels) {
+  return `<span class="item-top"><span class="item-name">${esc(item.name)}</span><span class="dots" aria-hidden="true"></span><span class="prices">${priceHtml(item, labels)}</span></span>${item.desc ? `<span class="item-desc">${esc(item.desc)}</span>` : ''}`;
 }
+const menuItem = (item, labels) => `<li class="item${item.featured ? ' boxed' : ''}">${itemInner(item, labels)}</li>`;
+const pickItem = (c, g, item) => {
+  const name = c.id === 'pizza' ? item.name + ' pizza' : c.id === 'salads' ? item.name + ' salad' : item.name;
+  return `<li class="item"><a class="item-link" href="menu.html#${c.id}">${itemInner({ ...item, name }, g.labels)}</a></li>`;
+};
 
 function menuCategory(c) {
+  const photos = (c.photos || []).length
+    ? `<div class="menu-photos">${c.photos.map((p) => `<figure><img src="${esc(p.src)}" width="${p.w || 1200}" height="${p.h || 900}" loading="lazy" alt="${esc(p.alt)}">${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ''}</figure>`).join('')}</div>`
+    : '';
   const groups = c.groups.map((g) => `<div class="menu-group">${g.title ? `<h3>${esc(g.title)}</h3>` : ''}${g.desc ? `<p class="group-desc">${esc(g.desc)}</p>` : ''}<ul class="items">${g.items.map((i) => menuItem(i, g.labels)).join('')}</ul></div>`).join('');
   return `<section class="menu-cat" id="${c.id}" aria-labelledby="h-${c.id}">
-<header><h2 id="h-${c.id}">${esc(c.title)}</h2>${c.note ? `<p>${esc(c.note)}</p>` : ''}</header>
-<div class="menu-body">${groups}${(c.extras || []).map((e) => `<p class="extras">${esc(e)}</p>`).join('')}</div>
+<h2 id="h-${c.id}">${esc(c.title)}</h2>${c.note ? `<p class="cat-note">${esc(c.note)}</p>` : ''}
+${photos}${groups}${(c.extras || []).map((e) => `<p class="extras">${esc(e)}</p>`).join('')}
 </section>`;
 }
 
 const pages = {};
 
 /* ---------- Home ---------- */
-const featuredCards = categories.flatMap((c) =>
-  c.groups.flatMap((g) => g.items.filter((i) => i.featured).map((i) => ({ c, g, i })))
-).map(({ c, g, i }) => `<article class="feature"><p class="cat">${esc(c.nav)}</p><h3>${esc(i.name)}</h3>${i.desc ? `<p>${esc(i.desc)}</p>` : ''}<p class="price">${money(i.prices[0])}${i.prices.length > 1 ? ' and up' : ''}</p><a href="menu.html#${c.id}">See ${esc(c.nav.toLowerCase())}<span class="visually-hidden"> on the menu</span></a></article>`).join('\n');
+const picks = categories.flatMap((c) => c.groups.flatMap((g) => g.items.filter((i) => i.featured).map((i) => ({ c, g, i }))));
 
 pages['index.html'] = layout({
   file: 'index.html', key: 'home',
   title: "Little Sami's – Burgers, Sandwiches & Pizza in Brockton, MA",
   description: "Little Sami's in Brockton, MA serves burgers, subs, pizza, mac and cheese, salads and dinners. Open Mon–Sat 11 am–8:30 pm. Call (508) 436-4766 to order.",
   ogImage: '/assets/photo-1.jpg',
-  schema: [restaurantSchema, faqSchema],
+  schema: [restaurantSchema],
   body: `
-<section class="dark hero" aria-labelledby="hero-title">
+<section class="block hero" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <div>
-      <p class="eyebrow">Brockton, Massachusetts · Doing it the right way</p>
-      <p class="status" data-state="unknown"><span data-status>Open Monday–Saturday, 11 am – 8:30 pm</span></p>
-      <h1 id="hero-title">Little Sami’s: burgers, sandwiches, pizza <em>&amp; more</em></h1>
-      <p class="lede">Hand-built burgers, signature sandwiches, pizza, subs and our famous mac &amp; cheese at ${SITE.street} in ${SITE.city}. Eat in, call ahead, or get delivery on weekday lunch.</p>
-      <div class="btn-row">
-        <a class="btn" href="tel:${SITE.tel1}">Call to order: ${SITE.phone1}</a>
-        <a class="btn btn-ghost" href="menu.html">See the full menu</a>
-      </div>
+      <h1 id="hero-title">Burgers, sandwiches, pizza &amp; more in Brockton</h1>
+      <p class="lede">Pulled pork slow-cooked for five hours. Roast beef and turkey cooked fresh every day. Eleven kinds of mac &amp; cheese. Eat in, or call to order.</p>
+      <p class="contact-line"><a href="tel:${SITE.tel1}">${SITE.phone1}</a><small>${SITE.street}, ${SITE.city}, ${SITE.state} ${SITE.zip}</small></p>
+      <p class="status"><span data-status>Open Monday to Saturday, 11 am – 8:30 pm</span></p>
+      <div class="btn-row"><a class="btn" href="menu.html">See the menu</a><a class="btn btn-ghost" href="${MAPS}" rel="noopener">Get directions</a></div>
     </div>
-    <div class="hero-photo"><img src="assets/photo-1.jpg" width="1024" height="576" alt="The dining room at Little Sami’s in Brockton: red walls, black-and-white checkered floor and plenty of tables" fetchpriority="high"></div>
+    <div class="hero-photo"><img class="sign-photo" src="assets/photo-1.jpg" width="1024" height="576" alt="The dining room at Little Sami’s: red walls, a black-and-white checkered floor and plenty of tables" fetchpriority="high"></div>
   </div>
 </section>
 
-<section class="section" aria-labelledby="info-title">
-  <div class="wrap">
-    <h2 id="info-title" class="visually-hidden">Hours, delivery and location</h2>
-    <div class="info-grid">
-      <div class="info-card"><h3>Hours</h3>${hoursList}</div>
-      <div class="info-card"><h3>Delivery</h3><p class="big">Monday–Friday<br>11 am – 1 pm</p><p>$30 minimum for delivery. Call to place your order.</p></div>
-      <div class="info-card"><h3>Find us</h3><p class="big">${SITE.street}<br>${SITE.city}, ${SITE.state} ${SITE.zip}</p><p><a href="${MAPS}" rel="noopener">Get directions in Google Maps</a></p><p>Free WiFi for guests.</p></div>
-      <div class="info-card"><h3>Call to order</h3><p class="big"><a href="tel:${SITE.tel1}">${SITE.phone1}</a><br><a href="tel:${SITE.tel2}">${SITE.phone2}</a></p><p>We accept American Express, Mastercard and Visa.</p></div>
+<section class="section" aria-labelledby="visit-title">
+  <div class="wrap two-col">
+    <div>
+      <h2 id="visit-title" class="rule-title">Hours</h2>
+      ${hoursList}
     </div>
-  </div>
-</section>
-
-<section class="section" style="padding-top:0" aria-labelledby="fav-title">
-  <div class="wrap">
-    <h2 id="fav-title">Featured on our menu</h2>
-    <p>Dishes we highlight on the printed menu. Pulled pork, salmon, Greek pizza and more.</p>
-    <div class="featured">
-${featuredCards}
+    <div>
+      <h2 class="rule-title">Delivery and good to know</h2>
+      <p><strong>Delivery</strong> is Monday to Friday, 11 am to 1 pm, with a $30 minimum. Call to order.</p>
+      <p><strong>Allergies?</strong> Tell your server when you order.</p>
+      <p>Free WiFi if you’re staying a while.</p>
     </div>
   </div>
 </section>
 
-<section class="section" style="padding-top:0" aria-labelledby="browse-title">
+<section class="section soft" aria-labelledby="menu-title">
   <div class="wrap">
-    <h2 id="browse-title">What’s on the menu</h2>
-    <p>Pick a category to jump straight to it, or <a href="menu.html">open the whole menu</a>.</p>
-    <ul class="tiles">
-${categories.map((c) => `      <li><a href="menu.html#${c.id}">${esc(c.nav)}</a></li>`).join('\n')}
+    <h2 id="menu-title" class="rule-title">From the menu</h2>
+    <ul class="items" style="margin-top:.5rem">
+${picks.map(({ c, g, i }) => '      ' + pickItem(c, g, i)).join('\n')}
     </ul>
+    <p class="browse">That’s a start. There’s also ${categories.filter((c) => !['signature', 'burgers'].includes(c.id)).map((c, n, arr) => `<a href="menu.html#${c.id}">${esc(c.nav.toLowerCase())}</a>${n < arr.length - 2 ? ', ' : n === arr.length - 2 ? ' and ' : ''}`).join('')}. <a href="menu.html"><strong>See the whole menu with prices.</strong></a></p>
   </div>
 </section>
 
-<section class="section" style="padding-top:0" aria-labelledby="place-title">
-  <div class="wrap">
-    <h2 id="place-title">Come on in</h2>
-    <div class="photos">
-      <figure><img src="assets/storefront.jpg" width="1100" height="619" loading="lazy" alt="Little Sami’s storefront at 1145 West Chestnut Street in Brockton, with the red Little Sami’s sandwiches and burgers sign above the door"><figcaption>Find us at ${SITE.street}, ${SITE.city}.</figcaption></figure>
-      <figure><img src="assets/photo-2.jpg" width="1067" height="800" loading="lazy" alt="The Little Sami’s logo painted on a red wall inside the restaurant"><figcaption>Sandwiches, burgers, pizza &amp; more.</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section class="section" style="padding-top:0" aria-labelledby="faq-title">
-  <div class="wrap prose">
-    <h2 id="faq-title">Quick answers</h2>
-${faqs.map(([q, a]) => `    <h3>${esc(q)}</h3>\n    <p>${esc(a)}</p>`).join('\n')}
-  </div>
-</section>
-
-<section class="band" aria-label="Order">
-  <div class="wrap section band-inner">
-    <p><strong>Hungry?</strong> Call ${SITE.phone1} or ${SITE.phone2}.</p>
-    <div class="btn-row"><a class="btn" href="tel:${SITE.tel1}">Call now</a><a class="btn btn-ghost" href="menu.html">View menu</a></div>
+<section class="section" aria-label="Photos">
+  <div class="wrap photos">
+    <figure><img class="sign-photo" src="assets/storefront.jpg" width="1100" height="619" loading="lazy" alt="Little Sami’s storefront at 1145 West Chestnut Street in Brockton, with the red sign above the door"><figcaption>${SITE.street}, ${SITE.city}</figcaption></figure>
+    <figure><img class="sign-photo" src="assets/photo-2.jpg" width="1067" height="800" loading="lazy" alt="The Little Sami’s logo painted on a red wall inside the restaurant"></figure>
   </div>
 </section>`,
 });
@@ -317,28 +276,30 @@ pages['menu.html'] = layout({
   description: "Full Little Sami's menu with prices: house burgers, signature sandwiches, subs, pizza, mac and cheese, steak tips, salads, burritos, stir fry and desserts in Brockton, MA.",
   schema: [restaurantSchema, menuSchema],
   body: `
-<section class="dark page-head">
+<section class="block page-head">
   <div class="wrap">
     <h1>Menu</h1>
-    <p>Burgers, sandwiches, pizza &amp; more. Prices as printed on our in-store menu. To order, call <a href="tel:${SITE.tel1}">${SITE.phone1}</a> or <a href="tel:${SITE.tel2}">${SITE.phone2}</a>.</p>
-    <div class="btn-row"><button type="button" class="btn btn-ghost" onclick="window.print()">Print this menu</button></div>
+    <p>To order, call <a href="tel:${SITE.tel1}">${SITE.phone1}</a>. Add state meal tax to all prices.</p>
+    <div class="btn-row"><button type="button" class="btn btn-ghost" onclick="window.print()">Print the menu</button></div>
   </div>
 </section>
+<div class="wrap menu-search">
+  <form class="search-row" role="search" aria-label="Search the menu" action="#" onsubmit="return false">
+    <label for="menu-search">Search</label>
+    <input id="menu-search" type="search" placeholder="chicken, vegetarian, pizza…" autocomplete="off">
+  </form>
+  <p id="result-count" class="result-count" role="status" aria-live="polite"></p>
+</div>
 <div class="menu-tools">
-  <div class="wrap menu-tools-inner">
-    <form class="search-row" role="search" aria-label="Search the menu" action="#" onsubmit="return false">
-      <label for="menu-search">Search the menu</label>
-      <input id="menu-search" type="search" placeholder="Try “chicken”, “vegetarian” or “pizza”" autocomplete="off">
-    </form>
-    <p id="result-count" class="result-count" role="status" aria-live="polite"></p>
-    <nav aria-label="Menu categories"><ul class="chips">
+  <div class="wrap">
+    <nav aria-label="Menu sections"><ul class="menu-nav">
 ${categories.map((c) => `      <li><a href="#${c.id}">${esc(c.nav)}</a></li>`).join('\n')}
     </ul></nav>
   </div>
 </div>
 <div class="wrap section" style="padding-top:2rem">
 ${categories.map(menuCategory).join('\n')}
-<p id="no-results" class="no-results" hidden>No menu items match your search. Try a shorter word, or call us at <a href="tel:${SITE.tel1}">${SITE.phone1}</a>.</p>
+<p id="no-results" class="no-results" hidden>Nothing on the menu matches that. Try a shorter word, or call us at <a href="tel:${SITE.tel1}">${SITE.phone1}</a>.</p>
 <div class="menu-notices">
 ${menuNotices.map((n) => `  <p>${esc(n)}</p>`).join('\n')}
 </div>
@@ -352,7 +313,7 @@ pages['catering.html'] = layout({
   description: "Little Sami's catering menu in Brockton, MA is coming soon. Planning a party, office lunch or event? Call (508) 436-4766 or email us with your details.",
   schema: [restaurantSchema],
   body: `
-<section class="dark page-head">
+<section class="block page-head">
   <div class="wrap">
     <h1>Catering</h1>
     <p>Our catering menu is coming soon.</p>
@@ -360,21 +321,15 @@ pages['catering.html'] = layout({
 </section>
 <div class="wrap section">
   <div class="prose">
-    <h2>Planning an event?</h2>
-    <p>Planning a party, office lunch or gathering in or around ${SITE.city}? Tell us the date, the number of people and what you have in mind, and we’ll get back to you.</p>
-    <div class="callout">
-      <p><strong>Call:</strong> <a href="tel:${SITE.tel1}">${SITE.phone1}</a> or <a href="tel:${SITE.tel2}">${SITE.phone2}</a><br><strong>Email:</strong> <a href="mailto:${SITE.email}?subject=Catering%20inquiry">${SITE.email}</a></p>
-    </div>
-    <h2>While you wait</h2>
-    <p>Browse the <a href="menu.html">full menu</a>, including pizza by the half sheet, our <a href="menu.html#pizza">Stimulus Package</a> (3 medium cheese pizzas, a large salad and a 2-liter soda) and <a href="menu.html#sides">starters like wings and mozzarella sticks</a>.</p>
-    <div class="btn-row"><a class="btn" href="menu.html">View the menu</a><a class="btn btn-ghost" href="contact.html">Contact us</a></div>
+    <p>If you’re planning a party, an office lunch or an event, call us or send an email with the date and how many people. We’ll get back to you.</p>
+    <p><a href="tel:${SITE.tel1}">${SITE.phone1}</a><br><a href="mailto:${SITE.email}?subject=Catering%20inquiry">${SITE.email}</a></p>
   </div>
 </div>`,
 });
 
 /* ---------- Contact ---------- */
 const contactBody = `
-<section class="dark page-head">
+<section class="block page-head">
   <div class="wrap">
     <h1>Contact Little Sami’s</h1>
     <p>The fastest way to reach us, or to order, is by phone.</p>
@@ -425,11 +380,11 @@ pages['privacy.html'] = layout({
   title: "Privacy Policy | Little Sami's",
   description: "How littlesamis.com handles your information. No accounts, no ads, no tracking cookies, and no analytics.",
   body: `
-<section class="dark page-head"><div class="wrap"><h1>Privacy policy</h1><p>Plain-language summary of what this website does and doesn’t do with your information.</p></div></section>
+<section class="block page-head"><div class="wrap"><h1>Privacy policy</h1><p>Plain-language summary of what this website does and doesn’t do with your information.</p></div></section>
 <div class="wrap section"><div class="prose">
 <p class="updated">Effective ${new Date(SITE.updated + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</p>
 
-<div class="callout"><p><strong>The short version:</strong> this website has no accounts, no ads, no tracking cookies and no analytics. We don’t sell your information. If you email or call us, we use what you tell us to reply to you or fill your order.</p></div>
+<div class="note"><p><strong>The short version:</strong> this website has no accounts, no ads, no tracking cookies and no analytics. We don’t sell your information. If you email or call us, we use what you tell us to reply to you or fill your order.</p></div>
 
 <h2>Who we are</h2>
 <p>${SITE.name} is a restaurant at ${SITE.street}, ${SITE.city}, ${SITE.state} ${SITE.zip}. You can reach us at <a href="mailto:${SITE.email}">${SITE.email}</a> or ${SITE.phone1}.</p>
@@ -488,11 +443,11 @@ pages['accessibility.html'] = layout({
   title: "Accessibility Statement | Little Sami's",
   description: "Little Sami's is committed to a website everyone can use. Learn about our accessibility features and preferences, and how to tell us about a problem.",
   body: `
-<section class="dark page-head"><div class="wrap"><h1>Accessibility</h1><p>We want everyone to be able to see our menu, find our hours and get in touch.</p></div></section>
+<section class="block page-head"><div class="wrap"><h1>Accessibility</h1><p>We want everyone to be able to see our menu, find our hours and get in touch.</p></div></section>
 <div class="wrap section"><div class="prose">
 <p class="updated">Last updated ${new Date(SITE.updated + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</p>
 
-<div class="callout">
+<div class="note">
   <p><strong>Change how this site looks:</strong> use the blue <em>Accessibility</em> button at the bottom-right of every page, or this one.</p>
   <p><button type="button" class="btn" data-open-a11y>Open accessibility preferences</button></p>
 </div>
@@ -543,7 +498,7 @@ pages['404.html'] = layout({
   file: '404.html', key: '', noindex: true,
   title: "Page not found | Little Sami's",
   description: "That page couldn't be found. Head to the Little Sami's menu or call (508) 436-4766.",
-  body: `<section class="dark page-head"><div class="wrap"><h1>Page not found</h1><p>Sorry, that page doesn’t exist.</p></div></section>
+  body: `<section class="block page-head"><div class="wrap"><h1>Page not found</h1><p>Sorry, that page doesn’t exist.</p></div></section>
 <div class="wrap section"><div class="prose"><p>Try the <a href="menu.html">menu</a>, our <a href="contact.html">contact page</a>, or go back to the <a href="index.html">home page</a>. Or call us at <a href="tel:${SITE.tel1}">${SITE.phone1}</a>.</p></div></div>`,
 });
 pages['contact-172601.html'] = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Contact | Little Sami's</title><link rel="canonical" href="${SITE.url}/contact.html"><meta http-equiv="refresh" content="0; url=contact.html"><meta name="robots" content="noindex"></head><body><p><a href="contact.html">Contact Little Sami’s</a></p></body></html>

@@ -1,12 +1,13 @@
 // Little Sami's menu — transcribed from the printed menu photos on the old site.
 // Prices are numbers; `featured: true` marks items that were boxed/highlighted on the print menu.
-// Edit this file, then run `node build.mjs` to regenerate menu.html.
+// Optional: add `photos: [{ src: 'assets/food/smokey.jpg', alt: '…', caption: '…', w: 1200, h: 900 }]` to a category
+// and the photos appear above its list. Edit this file, then run `node build.mjs` to regenerate menu.html.
 
 export const categories = [
   {
     id: 'signature',
-    title: "Sami's Signature Sandwiches",
-    nav: 'Signature Sandwiches',
+    title: "Sami's signature sandwiches",
+    nav: 'Signature sandwiches',
     groups: [
       {
         items: [
@@ -33,7 +34,7 @@ export const categories = [
   },
   {
     id: 'burgers',
-    title: 'House Burgers',
+    title: 'House burgers',
     nav: 'Burgers',
     note: 'All served on a grilled bun with fries on the side. Substitute a veggie or turkey burger at no additional charge.',
     groups: [
@@ -89,8 +90,8 @@ export const categories = [
   },
   {
     id: 'rollups',
-    title: 'Chicken Roll Ups',
-    nav: 'Roll Ups',
+    title: 'Chicken roll ups',
+    nav: 'Roll ups',
     note: 'Substitute steak for $2.50 more. Gluten free wraps available. All roll ups available in wrap bread for $0.50 more.',
     groups: [
       {
@@ -144,8 +145,8 @@ export const categories = [
   },
   {
     id: 'mac',
-    title: 'Mac & Cheese',
-    nav: 'Mac & Cheese',
+    title: 'Mac & cheese',
+    nav: 'Mac & cheese',
     groups: [
       {
         items: [
@@ -233,8 +234,8 @@ export const categories = [
   },
   {
     id: 'wraps',
-    title: 'Burritos & Quesadillas',
-    nav: 'Burritos & Quesadillas',
+    title: 'Burritos & quesadillas',
+    nav: 'Burritos & quesadillas',
     groups: [
       {
         title: 'Cali Burrito',
@@ -260,8 +261,8 @@ export const categories = [
   },
   {
     id: 'pasta',
-    title: 'Pasta & Stir Fry',
-    nav: 'Pasta & Stir Fry',
+    title: 'Pasta & stir fry',
+    nav: 'Pasta & stir fry',
     groups: [
       {
         title: 'Pasta',
@@ -283,8 +284,8 @@ export const categories = [
   },
   {
     id: 'sides',
-    title: 'Starters & Sides',
-    nav: 'Starters & Sides',
+    title: 'Starters & sides',
+    nav: 'Starters & sides',
     groups: [
       {
         title: 'Starters',
